@@ -90,12 +90,11 @@ export default function ContactoPage() {
 					<Reveal delay={120}>
 						<div className="rounded-2xl border border-ink/10 bg-white p-6 sm:p-8">
 							<h2 className="font-display text-2xl tracking-tight text-ink">
-								Peça um orçamento
+								Fale connosco
 							</h2>
 							<p className="mt-2 text-sm leading-relaxed text-ink/60">
-								Preencha os campos abaixo - a sua mensagem é
-								enviada por email e respondemos o mais rápido
-								possível.
+								Preencha os campos abaixo - a sua mensagem será
+								respondida o mais rápido possível.
 							</p>
 							<div className="mt-6">
 								<ContactForm />

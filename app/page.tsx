@@ -13,6 +13,7 @@ import { Reveal } from "@/app/components/Reveal";
 import { SectionHeading } from "@/app/components/SectionHeading";
 import { ServiceCard } from "@/app/components/ServiceCard";
 import { ValueList } from "@/app/components/ValueList";
+import { MissionVision } from "@/app/components/MissionVision";
 import {
 	ArrowIcon,
 	MailIcon,
@@ -66,27 +67,22 @@ export default function Home() {
 					<SectionHeading
 						eyebrow="Quem somos"
 						title="Uma empresa, muitas capacidades"
-						description={INTRO}
 					/>
+					<blockquote className="mt-10 max-w-4xl border-l-2 border-brass pl-6 sm:pl-8">
+						<p className="font-display text-lg leading-relaxed tracking-tight text-ink sm:text-xl">
+							<span aria-hidden className="text-brass">
+								&ldquo;
+							</span>
+							{INTRO}
+							<span aria-hidden className="text-brass">
+								&rdquo;
+							</span>
+						</p>
+					</blockquote>
 				</Reveal>
-				<div className="mt-14 grid gap-px overflow-hidden rounded-2xl border border-ink/10 bg-ink/10 sm:grid-cols-2">
-					<div className="bg-white p-8 sm:p-10">
-						<p className="font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-brass">
-							Missão
-						</p>
-						<p className="mt-4 font-display text-lg leading-relaxed tracking-tight text-ink">
-							{MISSION}
-						</p>
-					</div>
-					<div className="bg-white p-8 sm:p-10">
-						<p className="font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-brass">
-							Visão
-						</p>
-						<p className="mt-4 font-display text-lg leading-relaxed tracking-tight text-ink">
-							{VISION}
-						</p>
-					</div>
-				</div>
+				<Reveal>
+					<MissionVision mission={MISSION} vision={VISION} />
+				</Reveal>
 			</section>
 
 			<section className="bg-white">

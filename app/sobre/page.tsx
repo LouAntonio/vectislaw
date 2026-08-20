@@ -4,6 +4,7 @@ import { PageHero } from "@/app/components/PageHero";
 import { Reveal } from "@/app/components/Reveal";
 import { SectionHeading } from "@/app/components/SectionHeading";
 import { ValueList } from "@/app/components/ValueList";
+import { MissionVision } from "@/app/components/MissionVision";
 import { ArrowIcon, PhoneIcon } from "@/app/components/icons";
 
 export const metadata: Metadata = {
@@ -25,34 +26,23 @@ export default function SobrePage() {
 				<Reveal>
 					<SectionHeading
 						eyebrow="Introdução"
-						title="A nossa apresentação"
+						title="Uma empresa, muitas capacidades"
 					/>
-					<div className="mt-8 max-w-3xl">
-						<p className="text-lg leading-relaxed text-ink/80">
+					<blockquote className="mt-10 max-w-4xl border-l-2 border-brass pl-6 sm:pl-8">
+						<p className="font-display text-lg leading-relaxed tracking-tight text-ink sm:text-xl">
+							<span aria-hidden className="text-brass">
+								&ldquo;
+							</span>
 							{INTRO}
+							<span aria-hidden className="text-brass">
+								&rdquo;
+							</span>
 						</p>
-					</div>
+					</blockquote>
 				</Reveal>
 
 				<Reveal delay={120}>
-					<div className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-ink/10 bg-ink/10 sm:grid-cols-2">
-						<div className="bg-white p-8 sm:p-10">
-							<p className="font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-brass">
-								Missão
-							</p>
-							<p className="mt-4 font-display text-lg leading-relaxed tracking-tight text-ink">
-								{MISSION}
-							</p>
-						</div>
-						<div className="bg-white p-8 sm:p-10">
-							<p className="font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-brass">
-								Visão
-							</p>
-							<p className="mt-4 font-display text-lg leading-relaxed tracking-tight text-ink">
-								{VISION}
-							</p>
-						</div>
-					</div>
+					<MissionVision mission={MISSION} vision={VISION} />
 				</Reveal>
 			</section>
 
