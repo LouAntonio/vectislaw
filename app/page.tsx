@@ -1,6 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
 	CONTACT,
+	HERO_IMAGE,
 	INTRO,
 	MISSION,
 	SERVICE_AREAS,
@@ -21,22 +23,34 @@ import {
 export default function Home() {
 	return (
 		<>
-			<section className="ruled-paper relative overflow-hidden">
-				<div className="mx-auto w-full max-w-6xl px-5 pb-20 pt-16 sm:px-8 sm:pt-24 sm:pb-28">
+			<section className="relative -mt-16 flex min-h-[100vh] items-center overflow-hidden">
+				<Image
+					src={HERO_IMAGE}
+					fill
+					priority
+					sizes="100vw"
+					alt=""
+					className="object-cover"
+				/>
+				<div
+					aria-hidden
+					className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/70 to-ink/45"
+				/>
+				<div className="relative z-10 mx-auto w-full max-w-6xl px-5 pt-16 sm:px-8">
 					<div className="max-w-3xl">
 						<Reveal>
-							<h1 className="font-display text-5xl leading-[1.02] tracking-tight text-ink sm:text-6xl lg:text-7xl">
+							<h1 className="font-display text-5xl leading-[1.02] tracking-tight text-paper sm:text-6xl lg:text-7xl">
 								Sete áreas.
 								<br />
 								Uma só casa.
 								<br />
-								<span className="text-teal">
+								<span className="text-brass">
 									O seu negócio em boas mãos.
 								</span>
 							</h1>
 						</Reveal>
 						<Reveal delay={90}>
-							<p className="mt-7 max-w-xl text-lg leading-relaxed text-ink/70">
+							<p className="mt-7 max-w-xl text-lg leading-relaxed text-paper/70">
 								Comércio e prestação de serviços em audiovisual,
 								transporte, ambiente, manutenção, comércio,
 								segurança e gestão. Soluções de elevada

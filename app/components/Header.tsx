@@ -3,12 +3,18 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { LETTER_URL, NAV } from "@/lib/data";
 import { cn } from "@/lib/cn";
 import { DownloadIcon } from "./icons";
 
-function Logo({ onClick }: { onClick?: () => void }) {
+function Logo({
+	onClick,
+	variant,
+}: {
+	onClick?: () => void;
+	variant: "dark" | "light";
+}) {
 	return (
 		<Link
 			href="/"
@@ -17,7 +23,11 @@ function Logo({ onClick }: { onClick?: () => void }) {
 			aria-label="Papiros Autêntico -Início"
 		>
 			<Image
-				src="/images/Logo black.png"
+				src={
+					variant === "light"
+						? "/images/logo branco.png"
+						: "/images/Logo black.png"
+				}
 				alt="Papiros Autêntico"
 				width={1189}
 				height={290}
@@ -31,11 +41,31 @@ function Logo({ onClick }: { onClick?: () => void }) {
 export function Header() {
 	const pathname = usePathname();
 	const [open, setOpen] = useState(false);
+	const [scrolled, setScrolled] = useState(false);
+
+	useEffect(() => {
+		const onScroll = () => setScrolled(window.scrollY > 8);
+		onScroll();
+		window.addEventListener("scroll", onScroll, { passive: true });
+		return () => window.removeEventListener("scroll", onScroll);
+	}, []);
+
+	const overHero = pathname === "/" && !scrolled;
 
 	return (
-		<header className="sticky top-0 z-50 border-b border-ink/10 bg-paper/90 backdrop-blur">
+		<header
+			className={cn(
+				"sticky top-0 z-50 transition-colors duration-300",
+				overHero
+					? "border-b border-transparent bg-transparent"
+					: "border-b border-ink/10 bg-paper/90 backdrop-blur",
+			)}
+		>
 			<div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 sm:px-8">
-				<Logo onClick={() => setOpen(false)} />
+				<Logo
+					onClick={() => setOpen(false)}
+					variant={overHero ? "light" : "dark"}
+				/>
 
 				<nav
 					className="hidden items-center gap-8 md:flex"
@@ -51,8 +81,12 @@ export function Header() {
 								className={cn(
 									"text-sm font-medium transition-colors",
 									active
-										? "text-teal"
-										: "text-ink/70 hover:text-ink",
+										? overHero
+											? "text-mint"
+											: "text-teal"
+										: overHero
+											? "text-paper/75 hover:text-paper"
+											: "text-ink/70 hover:text-ink",
 								)}
 							>
 								{item.label}
@@ -74,7 +108,12 @@ export function Header() {
 
 				<button
 					type="button"
-					className="flex h-11 w-11 items-center justify-center rounded-full border border-ink/15 text-ink md:hidden"
+					className={cn(
+						"flex h-11 w-11 items-center justify-center rounded-full border transition-colors md:hidden",
+						overHero
+							? "border-paper/30 text-paper"
+							: "border-ink/15 text-ink",
+					)}
 					aria-expanded={open}
 					aria-controls="mobile-menu"
 					aria-label={open ? "Fechar menu" : "Abrir menu"}

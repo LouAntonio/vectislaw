@@ -9,6 +9,9 @@ export const COMPANY = {
 // TODO: substituir pelo caminho real do ficheiro da carta de apresentação
 export const LETTER_URL = "/documentos/carta-de-apresentacao.pdf";
 
+// TODO: substituir por uma fotografia própria, se preferir
+export const HERO_IMAGE = "/images/hero.jpg";
+
 export const CONTACT = {
 	phone: "+244 930 227 193",
 	phoneHref: "tel:+244930227193",
