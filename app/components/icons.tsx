@@ -1,4 +1,4 @@
-import type { ServiceArea } from "@/lib/data";
+import type { ServiceArea, Value } from "@/lib/data";
 
 type IconProps = { className?: string };
 
@@ -116,6 +116,55 @@ export function serviceIcon(key: ServiceArea["icon"], props: IconProps) {
 					<rect width="7" height="7" x="14" y="3" rx="1" />
 					<rect width="7" height="7" x="14" y="14" rx="1" />
 					<rect width="7" height="7" x="3" y="14" rx="1" />
+				</svg>
+			);
+	}
+}
+
+export function valueIcon(key: Value["icon"], props: IconProps) {
+	switch (key) {
+		case "star":
+			return (
+				<svg {...base(props)}>
+					<path d="M12 2l2.9 6.26 6.86.63-5.2 4.52 1.55 6.73L12 16.86l-6.11 3.28 1.55-6.73-5.2-4.52 6.86-.63L12 2z" />
+				</svg>
+			);
+		case "check":
+			return (
+				<svg {...base(props)}>
+					<circle cx="12" cy="12" r="9" />
+					<path d="m8.5 12 2.5 2.5 4.5-5" />
+				</svg>
+			);
+		case "scales":
+			return (
+				<svg {...base(props)}>
+					<path d="M12 3v18" />
+					<path d="M6 7h12" />
+					<path d="M6 7 3 13a3 3 0 0 0 6 0L6 7z" />
+					<path d="m18 7-3 6a3 3 0 0 0 6 0l-3-6z" />
+					<path d="M9 21h6" />
+				</svg>
+			);
+		case "zap":
+			return (
+				<svg {...base(props)}>
+					<path d="M13 2 3 14h8l-1 8 10-12h-8l1-8z" />
+				</svg>
+			);
+		case "bulb":
+			return (
+				<svg {...base(props)}>
+					<path d="M9 18h6" />
+					<path d="M10 21h4" />
+					<path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z" />
+				</svg>
+			);
+		case "shield":
+			return (
+				<svg {...base(props)}>
+					<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+					<path d="m9 12 2 2 4-4" />
 				</svg>
 			);
 	}

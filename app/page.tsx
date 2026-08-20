@@ -101,34 +101,33 @@ export default function Home() {
 					<div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
 						{SERVICE_AREAS.slice(0, 3).map((area, index) => (
 							<Reveal key={area.code} delay={index * 60}>
-								<ServiceCard area={area} index={index} />
+								<ServiceCard area={area} />
 							</Reveal>
 						))}
-						<Reveal delay={180}>
-							<Link
-								href="/servicos"
-								className="group flex h-full min-h-[16rem] flex-col justify-between rounded-2xl bg-ink p-6 text-paper transition-colors hover:bg-teal sm:p-7"
-							>
-								<div>
-									<span className="font-mono text-xs font-bold tracking-[0.2em] text-brass">
-										E muito mais
-									</span>
-									<h3 className="mt-6 font-display text-2xl tracking-tight">
-										Veja todas as áreas
-									</h3>
-									<p className="mt-2 text-sm leading-relaxed text-paper/60">
-										Transporte, ambiente, segurança e gestão
-										— e todo o resto que a sua operação
-										precisar.
-									</p>
-								</div>
-								<span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white">
-									Ver todos os serviços
-									<ArrowIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-								</span>
-							</Link>
-						</Reveal>
 					</div>
+					<Reveal delay={180}>
+						<Link
+							href="/servicos"
+							className="group mx-auto mt-6 flex max-w-md flex-col items-center justify-between rounded-2xl bg-ink p-7 text-center text-paper transition-colors hover:bg-teal sm:p-8"
+						>
+							<div>
+								<span className="font-mono text-xs font-bold tracking-[0.2em] text-brass">
+									E muito mais
+								</span>
+								<h3 className="mt-6 font-display text-2xl tracking-tight">
+									Veja todas as áreas
+								</h3>
+								<p className="mt-2 text-sm leading-relaxed text-paper/60">
+									Transporte, ambiente, segurança e gestão — e
+									todo o resto que a sua operação precisar.
+								</p>
+							</div>
+							<span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white">
+								Ver todos os serviços
+								<ArrowIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+							</span>
+						</Link>
+					</Reveal>
 				</div>
 			</section>
 

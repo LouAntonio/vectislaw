@@ -12,6 +12,11 @@ export const LETTER_URL = "/documentos/carta-de-apresentacao.pdf";
 // TODO: substituir por uma fotografia própria, se preferir
 export const HERO_IMAGE = "/images/hero.jpg";
 
+export const DEVELOPER = {
+	name: "LouAntonio",
+	url: "https://louantonio-me.vercel.app",
+};
+
 export const CONTACT = {
 	phone: "+244 930 227 193",
 	phoneHref: "tel:+244930227193",
@@ -125,30 +130,40 @@ export const SERVICE_AREAS: ServiceArea[] = [
 	},
 ];
 
-export type Value = { title: string; text: string };
+export type Value = {
+	icon: "star" | "check" | "scales" | "zap" | "bulb" | "shield";
+	title: string;
+	text: string;
+};
 
 export const VALUES: Value[] = [
 	{
+		icon: "star",
 		title: "Excelência",
 		text: "Actuar com elevados padrões de qualidade em todos os serviços e produtos oferecidos.",
 	},
 	{
+		icon: "check",
 		title: "Compromisso",
 		text: "Honrar os compromissos assumidos com clientes, parceiros e colaboradores.",
 	},
 	{
+		icon: "scales",
 		title: "Integridade",
 		text: "Conduzir as actividades com ética, transparência e responsabilidade.",
 	},
 	{
+		icon: "zap",
 		title: "Eficiência",
 		text: "Garantir soluções rápidas, eficazes e orientadas para resultados.",
 	},
 	{
+		icon: "bulb",
 		title: "Inovação",
 		text: "Procurar continuamente novas soluções e melhorias para responder às exigências do mercado.",
 	},
 	{
+		icon: "shield",
 		title: "Confiança",
 		text: "Construir relações sólidas e duradouras baseadas na credibilidade e no respeito mútuo.",
 	},

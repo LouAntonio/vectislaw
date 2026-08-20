@@ -2,28 +2,15 @@ import Link from "next/link";
 import type { ServiceArea } from "@/lib/data";
 import { serviceIcon } from "./icons";
 
-export function ServiceCard({
-	area,
-	index,
-}: {
-	area: ServiceArea;
-	index: number;
-}) {
-	const number = String(index + 1).padStart(2, "0");
-
+export function ServiceCard({ area }: { area: ServiceArea }) {
 	return (
 		<article
 			id={`area-${area.code}`}
 			className="group relative flex scroll-mt-24 flex-col overflow-hidden rounded-2xl border border-ink/10 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-teal/40 hover:shadow-[0_20px_50px_-24px_rgba(0,63,70,0.35)] sm:p-7"
 		>
-			<div className="flex items-start justify-between">
-				<span className="font-mono text-xs font-bold tracking-[0.2em] text-teal">
-					{number} -{area.code}
-				</span>
-				<span className="flex h-12 w-12 items-center justify-center rounded-full bg-mint text-teal transition-colors duration-300 group-hover:bg-teal group-hover:text-white">
-					{serviceIcon(area.icon, { className: "h-5 w-5" })}
-				</span>
-			</div>
+			<span className="flex h-12 w-12 items-center justify-center rounded-full bg-mint text-teal transition-colors duration-300 group-hover:bg-teal group-hover:text-white">
+				{serviceIcon(area.icon, { className: "h-5 w-5" })}
+			</span>
 
 			<h3 className="mt-6 font-display text-2xl tracking-tight text-ink">
 				{area.title}

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { COMPANY, CONTACT, NAV } from "@/lib/data";
+import { COMPANY, CONTACT, DEVELOPER, NAV } from "@/lib/data";
 import { MailIcon, PhoneIcon, WhatsAppIcon } from "./icons";
 
 export function Footer() {
@@ -84,7 +84,15 @@ export function Footer() {
 						direitos reservados.
 					</p>
 					<p className="font-mono uppercase tracking-[0.2em]">
-						{COMPANY.tagline}
+						Desenvolvido por{" "}
+						<a
+							href={DEVELOPER.url}
+							target="_blank"
+							rel="noopener noreferrer"
+							className="font-semibold text-paper/60 transition-colors hover:text-white"
+						>
+							{DEVELOPER.name}
+						</a>
 					</p>
 				</div>
 			</div>
