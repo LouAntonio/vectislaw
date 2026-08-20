@@ -1,0 +1,108 @@
+import type { Metadata } from "next";
+import { CONTACT } from "@/lib/data";
+import { PageHero } from "@/app/components/PageHero";
+import { Reveal } from "@/app/components/Reveal";
+import { ContactForm } from "@/app/components/ContactForm";
+import { MailIcon, PhoneIcon, WhatsAppIcon } from "@/app/components/icons";
+
+export const metadata: Metadata = {
+	title: "Contactos",
+	description:
+		"Fale com a Papiros Autêntico por telefone, WhatsApp ou email. Visite-nos para um atendimento personalizado.",
+};
+
+const channels = [
+	{
+		label: "Telefone",
+		value: CONTACT.phone,
+		href: CONTACT.phoneHref,
+		external: false,
+		icon: PhoneIcon,
+	},
+	{
+		label: "WhatsApp",
+		value: "Enviar mensagem",
+		href: CONTACT.whatsapp,
+		external: true,
+		icon: WhatsAppIcon,
+	},
+	{
+		label: "Email",
+		value: CONTACT.email,
+		href: CONTACT.emailHref,
+		external: false,
+		icon: MailIcon,
+	},
+];
+
+export default function ContactoPage() {
+	return (
+		<>
+			<PageHero
+				eyebrow="Contactos"
+				title="Fale connosco"
+				description="Prefere uma chamada, uma mensagem ou um formulário? Todos os caminhos chegam até nós — com atendimento personalizado."
+			/>
+
+			<section className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+				<div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+					<Reveal>
+						<div className="space-y-5">
+							{channels.map((channel) => {
+								const Icon = channel.icon;
+								return (
+									<a
+										key={channel.label}
+										href={channel.href}
+										{...(channel.external
+											? {
+													target: "_blank",
+													rel: "noopener noreferrer",
+												}
+											: {})}
+										className="group flex items-center gap-5 rounded-2xl border border-ink/10 bg-white p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-teal/40"
+									>
+										<span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-mint text-teal transition-colors duration-300 group-hover:bg-teal group-hover:text-white">
+											<Icon className="h-5 w-5" />
+										</span>
+										<span>
+											<span className="block font-mono text-[11px] font-bold uppercase tracking-[0.24em] text-brass">
+												{channel.label}
+											</span>
+											<span className="mt-1 block font-display text-lg tracking-tight text-ink">
+												{channel.value}
+											</span>
+										</span>
+									</a>
+								);
+							})}
+							<p className="rounded-2xl bg-ink p-6 text-paper">
+								<span className="font-mono text-[11px] font-bold uppercase tracking-[0.24em] text-brass">
+									Atendimento
+								</span>
+								<span className="mt-2 block font-display text-xl leading-snug tracking-tight">
+									{CONTACT.tagline}
+								</span>
+							</p>
+						</div>
+					</Reveal>
+
+					<Reveal delay={120}>
+						<div className="rounded-2xl border border-ink/10 bg-white p-6 sm:p-8">
+							<h2 className="font-display text-2xl tracking-tight text-ink">
+								Peça um orçamento
+							</h2>
+							<p className="mt-2 text-sm leading-relaxed text-ink/60">
+								Preencha os campos abaixo — a sua mensagem abre
+								direto no WhatsApp pronta a enviar.
+							</p>
+							<div className="mt-6">
+								<ContactForm />
+							</div>
+						</div>
+					</Reveal>
+				</div>
+			</section>
+		</>
+	);
+}

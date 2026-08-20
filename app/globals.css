@@ -1,26 +1,131 @@
 @import "tailwindcss";
 
-:root {
-	--background: #ffffff;
-	--foreground: #171717;
-}
-
 @theme inline {
-	--color-background: var(--background);
-	--color-foreground: var(--foreground);
-	--font-sans: var(--font-geist-sans);
-	--font-mono: var(--font-geist-mono);
+	--font-sans: var(--font-archivo);
+	--font-body: var(--font-archivo);
+	--font-display: var(--font-fraunces);
+	--font-mono: var(--font-space-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-	:root {
-		--background: #0a0a0a;
-		--foreground: #ededed;
+@theme {
+	--color-ink: #003f46;
+	--color-ink-soft: #0e4f57;
+	--color-teal: #00877c;
+	--color-mint: #d9f0ea;
+	--color-mint-deep: #bfe5db;
+	--color-paper: #f3faf8;
+	--color-brass: #c9a227;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
 	}
 }
 
 body {
-	background: var(--background);
-	color: var(--foreground);
-	font-family: Arial, Helvetica, sans-serif;
+	background: var(--color-paper);
+	color: var(--color-ink);
+	font-family: var(--font-archivo);
+}
+
+::selection {
+	background: var(--color-teal);
+	color: #ffffff;
+}
+
+:focus-visible {
+	outline: 2px solid var(--color-teal);
+	outline-offset: 3px;
+}
+
+.ruled-paper {
+	background-image:
+		linear-gradient(
+			to right,
+			color-mix(in srgb, var(--color-brass) 55%, transparent) 1px,
+			transparent 1px
+		),
+		repeating-linear-gradient(
+			to bottom,
+			transparent 0 43px,
+			color-mix(in srgb, var(--color-ink) 9%, transparent) 43px 44px
+		);
+	background-position:
+		2.5rem 0,
+		0 0;
+	background-size:
+		1px 100%,
+		100% 44px;
+}
+
+@keyframes stamp {
+	0% {
+		opacity: 0;
+		transform: scale(1.6) rotate(-16deg);
+	}
+	60% {
+		opacity: 1;
+		transform: scale(0.94) rotate(-8deg);
+	}
+	100% {
+		opacity: 1;
+		transform: scale(1) rotate(-6deg);
+	}
+}
+
+.seal-stamp {
+	animation: stamp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+@keyframes marquee {
+	from {
+		transform: translateX(0);
+	}
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+.marquee-track {
+	animation: marquee 32s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.marquee-track {
+		animation: none;
+	}
+}
+
+.reveal {
+	opacity: 0;
+	transform: translateY(24px);
+	transition:
+		opacity 0.7s ease,
+		transform 0.7s ease;
+}
+
+.reveal.is-visible {
+	opacity: 1;
+	transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.reveal {
+		opacity: 1;
+		transform: none;
+		transition: none;
+	}
 }
