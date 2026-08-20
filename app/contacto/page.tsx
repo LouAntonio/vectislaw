@@ -20,8 +20,8 @@ const channels = [
 		icon: PhoneIcon,
 	},
 	{
-		label: "WhatsApp",
-		value: "Enviar mensagem",
+		label: "Mensagem",
+		value: CONTACT.phone,
 		href: CONTACT.whatsapp,
 		external: true,
 		icon: WhatsAppIcon,
@@ -41,7 +41,7 @@ export default function ContactoPage() {
 			<PageHero
 				eyebrow="Contactos"
 				title="Fale connosco"
-				description="Prefere uma chamada, uma mensagem ou um formulário? Todos os caminhos chegam até nós — com atendimento personalizado."
+				description="Prefere uma chamada, uma mensagem ou um formulário? Todos os caminhos chegam até nós -com atendimento personalizado."
 			/>
 
 			<section className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
@@ -93,7 +93,7 @@ export default function ContactoPage() {
 								Peça um orçamento
 							</h2>
 							<p className="mt-2 text-sm leading-relaxed text-ink/60">
-								Preencha os campos abaixo — a sua mensagem abre
+								Preencha os campos abaixo -a sua mensagem abre
 								direto no WhatsApp pronta a enviar.
 							</p>
 							<div className="mt-6">

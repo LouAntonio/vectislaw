@@ -17,7 +17,7 @@ export function Footer() {
 							className="h-8 w-auto"
 						/>
 						<p className="mt-5 text-sm leading-relaxed text-paper/60">
-							{COMPANY.name} — comércio e prestação de serviços em
+							{COMPANY.name} -comércio e prestação de serviços em
 							sete áreas de actuação. {CONTACT.tagline}.
 						</p>
 					</div>
@@ -71,7 +71,7 @@ export function Footer() {
 									className="inline-flex items-center gap-3 text-paper/70 transition-colors hover:text-white"
 								>
 									<WhatsAppIcon className="h-4 w-4 text-teal" />
-									WhatsApp
+									{CONTACT.phone}
 								</a>
 							</li>
 						</ul>

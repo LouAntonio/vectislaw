@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import { PORTFOLIO } from "@/lib/data";
 import { PageHero } from "@/app/components/PageHero";
-import { Reveal } from "@/app/components/Reveal";
-import { PlateCard } from "@/app/components/PlateCard";
+import { PortfolioFilter } from "@/app/components/PortfolioFilter";
 
 export const metadata: Metadata = {
 	title: "Portfólio",
@@ -20,13 +18,7 @@ export default function PortfolioPage() {
 			/>
 
 			<section className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
-				<div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-					{PORTFOLIO.map((plate, index) => (
-						<Reveal key={plate.code} delay={(index % 3) * 70}>
-							<PlateCard plate={plate} />
-						</Reveal>
-					))}
-				</div>
+				<PortfolioFilter />
 			</section>
 		</>
 	);

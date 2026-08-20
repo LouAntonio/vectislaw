@@ -54,6 +54,16 @@ export function ArrowIcon(props: IconProps) {
 	);
 }
 
+export function DownloadIcon(props: IconProps) {
+	return (
+		<svg {...base(props)}>
+			<path d="M12 3v12" />
+			<path d="m7 11 5 5 5-5" />
+			<path d="M5 21h14" />
+		</svg>
+	);
+}
+
 export function serviceIcon(key: ServiceArea["icon"], props: IconProps) {
 	switch (key) {
 		case "camera":

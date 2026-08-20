@@ -18,7 +18,7 @@ export function ServiceCard({
 		>
 			<div className="flex items-start justify-between">
 				<span className="font-mono text-xs font-bold tracking-[0.2em] text-teal">
-					{number} — {area.code}
+					{number} -{area.code}
 				</span>
 				<span className="flex h-12 w-12 items-center justify-center rounded-full bg-mint text-teal transition-colors duration-300 group-hover:bg-teal group-hover:text-white">
 					{serviceIcon(area.icon, { className: "h-5 w-5" })}

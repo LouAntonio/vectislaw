@@ -123,11 +123,11 @@ export function ContactForm() {
 					type="submit"
 					className="inline-flex items-center justify-center gap-2 rounded-full bg-teal px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-ink"
 				>
-					Enviar pelo WhatsApp
+					Enviar para {CONTACT.phone}
 				</button>
 				<a
 					href={`${CONTACT.emailHref}?subject=${encodeURIComponent(
-						`Pedido de orçamento — ${form.service}`,
+						`Pedido de orçamento -${form.service}`,
 					)}&body=${encodeURIComponent(buildMessage())}`}
 					className="text-center text-sm font-semibold text-teal transition-colors hover:text-ink"
 				>

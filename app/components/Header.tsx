@@ -4,8 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { NAV } from "@/lib/data";
+import { LETTER_URL, NAV } from "@/lib/data";
 import { cn } from "@/lib/cn";
+import { DownloadIcon } from "./icons";
 
 function Logo({ onClick }: { onClick?: () => void }) {
 	return (
@@ -13,7 +14,7 @@ function Logo({ onClick }: { onClick?: () => void }) {
 			href="/"
 			onClick={onClick}
 			className="flex items-center"
-			aria-label="Papiros Autêntico — Início"
+			aria-label="Papiros Autêntico -Início"
 		>
 			<Image
 				src="/images/Logo black.png"
@@ -61,12 +62,14 @@ export function Header() {
 				</nav>
 
 				<div className="hidden md:block">
-					<Link
-						href="/contacto"
+					<a
+						href={LETTER_URL}
+						download
 						className="inline-flex items-center gap-2 rounded-full bg-teal px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ink"
 					>
-						Pedir orçamento
-					</Link>
+						<DownloadIcon className="h-4 w-4" />
+						Carta de Apresentação
+					</a>
 				</div>
 
 				<button
@@ -123,13 +126,15 @@ export function Header() {
 								</Link>
 							);
 						})}
-						<Link
-							href="/contacto"
+						<a
+							href={LETTER_URL}
+							download
 							onClick={() => setOpen(false)}
 							className="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-teal px-5 py-3 text-sm font-semibold text-white"
 						>
-							Pedir orçamento
-						</Link>
+							<DownloadIcon className="h-4 w-4" />
+							Carta de Apresentação
+						</a>
 					</nav>
 				</div>
 			)}

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import {
-	COMPANY,
 	CONTACT,
 	INTRO,
 	MISSION,
@@ -8,8 +7,6 @@ import {
 	VALUES,
 	VISION,
 } from "@/lib/data";
-import { Seal } from "@/app/components/Seal";
-import { Ticker } from "@/app/components/Ticker";
 import { Reveal } from "@/app/components/Reveal";
 import { SectionHeading } from "@/app/components/SectionHeading";
 import { ServiceCard } from "@/app/components/ServiceCard";
@@ -25,19 +22,10 @@ export default function Home() {
 	return (
 		<>
 			<section className="ruled-paper relative overflow-hidden">
-				<div className="mx-auto grid w-full max-w-6xl gap-12 px-5 pb-20 pt-16 sm:px-8 sm:pt-24 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:pb-28">
-					<div>
+				<div className="mx-auto w-full max-w-6xl px-5 pb-20 pt-16 sm:px-8 sm:pt-24 sm:pb-28">
+					<div className="max-w-3xl">
 						<Reveal>
-							<p className="flex items-center gap-3 font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-teal">
-								<span
-									aria-hidden
-									className="h-px w-8 bg-brass"
-								/>
-								{COMPANY.letterTitle} · {COMPANY.date}
-							</p>
-						</Reveal>
-						<Reveal delay={90}>
-							<h1 className="mt-6 font-display text-5xl leading-[1.02] tracking-tight text-ink sm:text-6xl lg:text-7xl">
+							<h1 className="font-display text-5xl leading-[1.02] tracking-tight text-ink sm:text-6xl lg:text-7xl">
 								Sete áreas.
 								<br />
 								Uma só casa.
@@ -47,7 +35,7 @@ export default function Home() {
 								</span>
 							</h1>
 						</Reveal>
-						<Reveal delay={180}>
+						<Reveal delay={90}>
 							<p className="mt-7 max-w-xl text-lg leading-relaxed text-ink/70">
 								Comércio e prestação de serviços em audiovisual,
 								transporte, ambiente, manutenção, comércio,
@@ -55,45 +43,9 @@ export default function Home() {
 								qualidade, com profissionalismo e fiabilidade.
 							</p>
 						</Reveal>
-						<Reveal delay={270}>
-							<div className="mt-9 flex flex-wrap items-center gap-4">
-								<a
-									href={CONTACT.phoneHref}
-									className="inline-flex items-center gap-2 rounded-full bg-teal px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-ink"
-								>
-									<PhoneIcon className="h-4 w-4" />
-									Ligar agora
-								</a>
-								<a
-									href={CONTACT.whatsapp}
-									target="_blank"
-									rel="noopener noreferrer"
-									className="inline-flex items-center gap-2 rounded-full border border-ink/20 px-7 py-3.5 text-sm font-semibold text-ink transition-colors hover:border-teal hover:text-teal"
-								>
-									<WhatsAppIcon className="h-4 w-4" />
-									WhatsApp
-								</a>
-								<a
-									href={CONTACT.emailHref}
-									className="inline-flex items-center gap-2 rounded-full px-4 py-3.5 text-sm font-semibold text-ink/70 transition-colors hover:text-teal"
-								>
-									<MailIcon className="h-4 w-4" />
-									{CONTACT.email}
-								</a>
-							</div>
-						</Reveal>
 					</div>
-
-					<Reveal
-						delay={350}
-						className="hidden lg:flex lg:justify-center"
-					>
-						<Seal />
-					</Reveal>
 				</div>
 			</section>
-
-			<Ticker />
 
 			<section className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
 				<Reveal>
@@ -133,26 +85,27 @@ export default function Home() {
 						/>
 					</Reveal>
 					<div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-						{SERVICE_AREAS.slice(0, 6).map((area, index) => (
+						{SERVICE_AREAS.slice(0, 3).map((area, index) => (
 							<Reveal key={area.code} delay={index * 60}>
 								<ServiceCard area={area} index={index} />
 							</Reveal>
 						))}
-						<Reveal delay={360}>
+						<Reveal delay={180}>
 							<Link
 								href="/servicos"
 								className="group flex h-full min-h-[16rem] flex-col justify-between rounded-2xl bg-ink p-6 text-paper transition-colors hover:bg-teal sm:p-7"
 							>
 								<div>
 									<span className="font-mono text-xs font-bold tracking-[0.2em] text-brass">
-										07 — GES
+										E muito mais
 									</span>
 									<h3 className="mt-6 font-display text-2xl tracking-tight">
-										E muito mais
+										Veja todas as áreas
 									</h3>
 									<p className="mt-2 text-sm leading-relaxed text-paper/60">
-										Gestão, logística e consultoria — e tudo
-										o resto que a sua operação precisar.
+										Transporte, ambiente, segurança e gestão
+										— e todo o resto que a sua operação
+										precisar.
 									</p>
 								</div>
 								<span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white">
@@ -209,7 +162,7 @@ export default function Home() {
 								className="inline-flex items-center gap-2 rounded-full border border-ink/20 px-7 py-3.5 text-sm font-semibold text-ink transition-colors hover:border-teal hover:text-teal"
 							>
 								<WhatsAppIcon className="h-4 w-4" />
-								WhatsApp
+								{CONTACT.phone}
 							</a>
 							<a
 								href={CONTACT.emailHref}
