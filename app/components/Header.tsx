@@ -20,7 +20,7 @@ function Logo({
 			href="/"
 			onClick={onClick}
 			className="flex items-center"
-			aria-label="Papiros Autêntico -Início"
+			aria-label="Papiros Autêntico - Início"
 		>
 			<Image
 				src={

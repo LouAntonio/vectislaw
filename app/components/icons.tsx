@@ -64,6 +64,61 @@ export function DownloadIcon(props: IconProps) {
 	);
 }
 
+export function SendIcon(props: IconProps) {
+	return (
+		<svg {...base(props)}>
+			<path d="M22 2 11 13" />
+			<path d="M22 2 15 22l-4-9-9-4 20-7z" />
+		</svg>
+	);
+}
+
+export function CheckIcon(props: IconProps) {
+	return (
+		<svg {...base(props)}>
+			<circle cx="12" cy="12" r="9" />
+			<path d="m8.5 12 2.5 2.5 4.5-5" />
+		</svg>
+	);
+}
+
+export function AlertIcon(props: IconProps) {
+	return (
+		<svg {...base(props)}>
+			<circle cx="12" cy="12" r="9" />
+			<path d="M12 8v4" />
+			<path d="M12 16h.01" />
+		</svg>
+	);
+}
+
+export function Spinner(props: IconProps) {
+	return (
+		<svg
+			className={props.className ?? "h-6 w-6"}
+			viewBox="0 0 24 24"
+			fill="none"
+			aria-hidden
+		>
+			<circle
+				className="opacity-25"
+				cx="12"
+				cy="12"
+				r="9"
+				stroke="currentColor"
+				strokeWidth="3"
+			/>
+			<path
+				className="opacity-75"
+				d="M21 12a9 9 0 0 0-9-9"
+				stroke="currentColor"
+				strokeWidth="3"
+				strokeLinecap="round"
+			/>
+		</svg>
+	);
+}
+
 export function serviceIcon(key: ServiceArea["icon"], props: IconProps) {
 	switch (key) {
 		case "camera":

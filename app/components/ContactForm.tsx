@@ -1,42 +1,69 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { CONTACT, SERVICE_AREAS } from "@/lib/data";
+import { SERVICE_AREAS } from "@/lib/data";
+import { cn } from "@/lib/cn";
+import { AlertIcon, CheckIcon, SendIcon, Spinner } from "./icons";
+
+const SUBJECTS = [
+	...SERVICE_AREAS.map((area) => area.title),
+	"Outro (especificar na mensagem)",
+];
 
 const inputClass =
-	"w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-sm text-ink placeholder:text-ink/40 focus:border-teal focus:outline-none";
+	"w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-sm text-ink placeholder:text-ink/40 focus:outline-none focus-visible:outline-none";
+
+type Status = "idle" | "loading" | "success" | "error";
 
 export function ContactForm() {
 	const [form, setForm] = useState({
 		name: "",
-		contact: "",
-		service: SERVICE_AREAS[0].title,
+		email: "",
+		phone: "",
+		subject: "",
 		message: "",
 	});
+	const [status, setStatus] = useState<Status>("idle");
+	const [error, setError] = useState("");
 
 	function handleChange(field: keyof typeof form, value: string) {
 		setForm((prev) => ({ ...prev, [field]: value }));
 	}
 
-	function buildMessage() {
-		return [
-			`Olá, Papiros Autêntico!`,
-			`Meu nome é ${form.name || "—"}.`,
-			`Contacto: ${form.contact || "—"}.`,
-			`Interesse em: ${form.service}.`,
-			form.message ? `Mensagem: ${form.message}` : "",
-		]
-			.filter(Boolean)
-			.join("\n");
-	}
-
-	function onSubmit(event: FormEvent<HTMLFormElement>) {
+	async function onSubmit(event: FormEvent<HTMLFormElement>) {
 		event.preventDefault();
-		window.open(
-			`${CONTACT.whatsapp}?text=${encodeURIComponent(buildMessage())}`,
-			"_blank",
-			"noopener,noreferrer",
-		);
+		setStatus("loading");
+		setError("");
+
+		try {
+			const response = await fetch("/api/contact", {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify(form),
+			});
+
+			const data = await response.json();
+
+			if (!response.ok) {
+				setStatus("error");
+				setError(data.error ?? "Não foi possível enviar a mensagem.");
+				return;
+			}
+
+			setStatus("success");
+			setForm({
+				name: "",
+				email: "",
+				phone: "",
+				subject: "",
+				message: "",
+			});
+		} catch {
+			setStatus("error");
+			setError(
+				"Não foi possível enviar a mensagem. Verifique a ligação e tente novamente.",
+			);
+		}
 	}
 
 	return (
@@ -53,6 +80,7 @@ export function ContactForm() {
 						id="cf-name"
 						type="text"
 						required
+						autoComplete="name"
 						placeholder="O seu nome"
 						className={inputClass}
 						value={form.name}
@@ -61,41 +89,62 @@ export function ContactForm() {
 				</div>
 				<div>
 					<label
-						htmlFor="cf-contact"
+						htmlFor="cf-email"
 						className="mb-2 block text-sm font-semibold text-ink"
 					>
-						Email ou telefone
+						Email
 					</label>
 					<input
-						id="cf-contact"
-						type="text"
+						id="cf-email"
+						type="email"
 						required
-						placeholder="Como lhe responder"
+						autoComplete="email"
+						placeholder="O seu email"
 						className={inputClass}
-						value={form.contact}
-						onChange={(e) =>
-							handleChange("contact", e.target.value)
-						}
+						value={form.email}
+						onChange={(e) => handleChange("email", e.target.value)}
 					/>
 				</div>
 			</div>
 
 			<div>
 				<label
-					htmlFor="cf-service"
+					htmlFor="cf-phone"
 					className="mb-2 block text-sm font-semibold text-ink"
 				>
-					Área de interesse
+					Telefone
+				</label>
+				<input
+					id="cf-phone"
+					type="tel"
+					autoComplete="tel"
+					placeholder="O seu telefone"
+					className={inputClass}
+					value={form.phone}
+					onChange={(e) => handleChange("phone", e.target.value)}
+				/>
+			</div>
+
+			<div>
+				<label
+					htmlFor="cf-subject"
+					className="mb-2 block text-sm font-semibold text-ink"
+				>
+					Assunto
 				</label>
 				<select
-					id="cf-service"
+					id="cf-subject"
+					required
 					className={inputClass}
-					value={form.service}
-					onChange={(e) => handleChange("service", e.target.value)}
+					value={form.subject}
+					onChange={(e) => handleChange("subject", e.target.value)}
 				>
-					{SERVICE_AREAS.map((area) => (
-						<option key={area.code} value={area.title}>
-							{area.title}
+					<option value="" disabled>
+						Selecione um assunto
+					</option>
+					{SUBJECTS.map((subject) => (
+						<option key={subject} value={subject}>
+							{subject}
 						</option>
 					))}
 				</select>
@@ -111,6 +160,7 @@ export function ContactForm() {
 				<textarea
 					id="cf-message"
 					rows={4}
+					required
 					placeholder="Conte-nos o que precisa"
 					className={inputClass}
 					value={form.message}
@@ -118,22 +168,65 @@ export function ContactForm() {
 				/>
 			</div>
 
-			<div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-				<button
-					type="submit"
-					className="inline-flex items-center justify-center gap-2 rounded-full bg-teal px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-ink"
+			{status === "success" && (
+				<div
+					role="status"
+					className="filter-item flex items-start gap-4 rounded-2xl border border-teal/25 bg-mint/50 p-5"
 				>
-					Enviar para {CONTACT.phone}
-				</button>
-				<a
-					href={`${CONTACT.emailHref}?subject=${encodeURIComponent(
-						`Pedido de orçamento -${form.service}`,
-					)}&body=${encodeURIComponent(buildMessage())}`}
-					className="text-center text-sm font-semibold text-teal transition-colors hover:text-ink"
+					<span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-teal text-white">
+						<CheckIcon className="h-5 w-5" />
+					</span>
+					<div>
+						<p className="font-mono text-[11px] font-bold uppercase tracking-[0.24em] text-teal">
+							Confirmado
+						</p>
+						<h3 className="mt-1 font-display text-xl tracking-tight text-ink">
+							Mensagem enviada
+						</h3>
+						<p className="mt-1 text-sm leading-relaxed text-ink/60">
+							Obrigado. Respondemos o mais rápido possível.
+						</p>
+					</div>
+				</div>
+			)}
+
+			{status === "error" && (
+				<div
+					role="alert"
+					className="filter-item flex items-start gap-4 rounded-2xl border border-red-200 bg-red-50 p-5"
 				>
-					ou enviar por email
-				</a>
-			</div>
+					<span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-red-100 text-red-600">
+						<AlertIcon className="h-5 w-5" />
+					</span>
+					<div>
+						<p className="font-mono text-[11px] font-bold uppercase tracking-[0.24em] text-red-600">
+							Erro
+						</p>
+						<h3 className="mt-1 font-display text-xl tracking-tight text-ink">
+							Não foi possível enviar
+						</h3>
+						<p className="mt-1 text-sm leading-relaxed text-ink/60">
+							{error}
+						</p>
+					</div>
+				</div>
+			)}
+
+			<button
+				type="submit"
+				disabled={status === "loading"}
+				className={cn(
+					"inline-flex w-full items-center justify-center gap-2 rounded-full bg-teal px-7 py-3.5 text-sm font-semibold text-white transition-colors active:scale-[0.98] hover:bg-ink",
+					status === "loading" && "cursor-not-allowed opacity-70",
+				)}
+			>
+				{status === "loading" ? (
+					<Spinner className="h-4 w-4" />
+				) : (
+					<SendIcon className="h-4 w-4" />
+				)}
+				{status === "loading" ? "A enviar…" : "Enviar mensagem"}
+			</button>
 		</form>
 	);
 }

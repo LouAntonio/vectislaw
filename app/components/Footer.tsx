@@ -17,7 +17,7 @@ export function Footer() {
 							className="h-8 w-auto"
 						/>
 						<p className="mt-5 text-sm leading-relaxed text-paper/60">
-							{COMPANY.name} -comércio e prestação de serviços em
+							{COMPANY.name} - comércio e prestação de serviços em
 							sete áreas de actuação. {CONTACT.tagline}.
 						</p>
 					</div>

@@ -16,7 +16,7 @@ export default function ServicosPage() {
 			<PageHero
 				eyebrow="Áreas de actuação"
 				title="Sete frentes, uma só casa"
-				description="Do audiovisual à gestão, cada área tem serviços próprios e uma equipa pronta a responder. Escolha a área -ou todas."
+				description="Do audiovisual à gestão, cada área tem serviços próprios e uma equipa pronta a responder. Escolha a área - ou todas."
 			>
 				<nav
 					className="mt-9 flex flex-wrap gap-2"
