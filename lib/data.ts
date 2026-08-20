@@ -1,3 +1,5 @@
+export const SITE_URL = "https://papirosautentico.com";
+
 export const COMPANY = {
 	name: "Papiros Autêntico",
 	tagline: "Autêntico",

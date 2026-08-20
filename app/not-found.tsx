@@ -4,6 +4,10 @@ import { NAV } from "@/lib/data";
 
 export const metadata: Metadata = {
 	title: "Página não encontrada",
+	robots: {
+		index: false,
+		follow: false,
+	},
 };
 
 export default function NotFound() {

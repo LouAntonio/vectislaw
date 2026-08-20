@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Fraunces, Archivo, Space_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Header } from "@/app/components/Header";
 import { Footer } from "@/app/components/Footer";
+import { SITE_URL } from "@/lib/data";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -23,17 +24,22 @@ const spaceMono = Space_Mono({
 });
 
 export const metadata: Metadata = {
-	metadataBase: new URL(
-		process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
-	),
+	metadataBase: new URL(SITE_URL),
 	title: {
 		default: "Papiros Autêntico - Comércio e Prestação de Serviços",
 		template: "%s · Papiros Autêntico",
 	},
 	description:
 		"Papiros Autêntico é uma empresa angolana de comércio e prestação de serviços: audiovisual, transporte, ambiente, manutenção, comércio, segurança e gestão.",
+	alternates: {
+		canonical: "/",
+	},
 	icons: {
 		icon: "/images/icon.png",
+	},
+	robots: {
+		index: true,
+		follow: true,
 	},
 	openGraph: {
 		title: "Papiros Autêntico",
@@ -41,8 +47,19 @@ export const metadata: Metadata = {
 			"Comércio e prestação de serviços em sete áreas de actuação: audiovisual, transporte, ambiente, manutenção, comércio, segurança e gestão.",
 		locale: "pt_AO",
 		type: "website",
-		images: ["/images/logo.png"],
+		url: SITE_URL,
+		siteName: "Papiros Autêntico",
 	},
+	twitter: {
+		card: "summary_large_image",
+		title: "Papiros Autêntico",
+		description:
+			"Comércio e prestação de serviços em sete áreas de actuação: audiovisual, transporte, ambiente, manutenção, comércio, segurança e gestão.",
+	},
+};
+
+export const viewport: Viewport = {
+	themeColor: "#003f46",
 };
 
 export default function RootLayout({
@@ -52,7 +69,7 @@ export default function RootLayout({
 }) {
 	return (
 		<html
-			lang="pt"
+			lang="pt-AO"
 			className={`${fraunces.variable} ${archivo.variable} ${spaceMono.variable}`}
 		>
 			<body className="min-h-full flex flex-col">

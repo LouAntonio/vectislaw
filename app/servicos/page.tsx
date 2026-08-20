@@ -7,7 +7,10 @@ import { ServiceCard } from "@/app/components/ServiceCard";
 export const metadata: Metadata = {
 	title: "Serviços",
 	description:
-		"Setes áreas de actuação da Papiros Autêntico: audiovisual, transporte, ambiente, manutenção, comércio, segurança e gestão.",
+		"Sete áreas de actuação da Papiros Autêntico: audiovisual, transporte, ambiente, manutenção, comércio, segurança e gestão.",
+	alternates: {
+		canonical: "/servicos",
+	},
 };
 
 export default function ServicosPage() {

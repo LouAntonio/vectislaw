@@ -6,6 +6,9 @@ export const metadata: Metadata = {
 	title: "Portfólio",
 	description:
 		"Pranchas de trabalho da Papiros Autêntico nas áreas de audiovisual, transporte, ambiente, manutenção, comércio e segurança.",
+	alternates: {
+		canonical: "/portfolio",
+	},
 };
 
 export default function PortfolioPage() {

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -6,6 +7,7 @@ import {
 	INTRO,
 	MISSION,
 	SERVICE_AREAS,
+	SITE_URL,
 	VALUES,
 	VISION,
 } from "@/lib/data";
@@ -21,9 +23,44 @@ import {
 	WhatsAppIcon,
 } from "@/app/components/icons";
 
+export const metadata: Metadata = {
+	title: "Comércio e Prestação de Serviços",
+	description:
+		"Papiros Autêntico é uma empresa angolana de comércio e prestação de serviços: audiovisual, transporte, ambiente, manutenção, comércio, segurança e gestão.",
+	alternates: {
+		canonical: "/",
+	},
+	openGraph: {
+		title: "Papiros Autêntico - Comércio e Prestação de Serviços",
+		description:
+			"Sete áreas de actuação para o seu negócio em boas mãos: audiovisual, transporte, ambiente, manutenção, comércio, segurança e gestão.",
+		url: SITE_URL,
+		locale: "pt_AO",
+		type: "website",
+		siteName: "Papiros Autêntico",
+	},
+};
+
 export default function Home() {
+	const jsonLd = {
+		"@context": "https://schema.org",
+		"@type": "Organization",
+		name: "Papiros Autêntico",
+		url: SITE_URL,
+		logo: `${SITE_URL}/images/logo.png`,
+		email: CONTACT.email,
+		telephone: CONTACT.phone,
+		sameAs: [CONTACT.whatsapp],
+		description:
+			"Empresa angolana de comércio e prestação de serviços em audiovisual, transporte, ambiente, manutenção, comércio, segurança e gestão.",
+	};
+
 	return (
 		<>
+			<script
+				type="application/ld+json"
+				dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+			/>
 			<section className="relative -mt-16 flex min-h-[100vh] items-center overflow-hidden">
 				<Image
 					src={HERO_IMAGE}

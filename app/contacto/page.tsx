@@ -9,6 +9,9 @@ export const metadata: Metadata = {
 	title: "Contactos",
 	description:
 		"Fale com a Papiros Autêntico por telefone, WhatsApp ou email. Visite-nos para um atendimento personalizado.",
+	alternates: {
+		canonical: "/contacto",
+	},
 };
 
 const channels = [

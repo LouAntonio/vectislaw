@@ -11,6 +11,9 @@ export const metadata: Metadata = {
 	title: "Sobre",
 	description:
 		"Conheça a Papiros Autêntico: introdução, missão, visão e os seis valores que orientam o nosso trabalho.",
+	alternates: {
+		canonical: "/sobre",
+	},
 };
 
 export default function SobrePage() {
