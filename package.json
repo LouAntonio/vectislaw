@@ -9,7 +9,7 @@
 		"lint": "eslint .",
 		"lint:check": "eslint .",
 		"lint:fix": "eslint --fix .",
-		"type-check": "tsc -b --noEmit",
+		"type-check": "next typegen && tsc -b --noEmit",
 		"format": "prettier --write .",
 		"format:check": "prettier --check .",
 		"cipipe": "npm run lint:check && npm run type-check && npm run format:check && npm run build"

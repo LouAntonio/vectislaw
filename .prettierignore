@@ -1,3 +1,10 @@
 node_modules
 .next
+out
+build
+coverage
+.vercel
+.git
 package-lock.json
+tsconfig.json
+next-env.d.ts

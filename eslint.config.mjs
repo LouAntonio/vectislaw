@@ -14,6 +14,12 @@ const eslintConfig = defineConfig([
 		"out/**",
 		"build/**",
 		"next-env.d.ts",
+		// Generated and build artifacts:
+		".vercel/**",
+		"coverage/**",
+		"node_modules/**",
+		".git/**",
+		"package-lock.json",
 	]),
 ]);
 
