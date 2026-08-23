@@ -50,7 +50,15 @@ export type ServiceArea = {
 	title: string;
 	description: string;
 	items: string[];
-	icon: "camera" | "van" | "leaf" | "wrench" | "tag" | "shield" | "grid";
+	icon:
+		| "camera"
+		| "van"
+		| "leaf"
+		| "wrench"
+		| "tag"
+		| "shield"
+		| "grid"
+		| "code";
 };
 
 export const SERVICE_AREAS: ServiceArea[] = [
@@ -118,6 +126,18 @@ export const SERVICE_AREAS: ServiceArea[] = [
 		description: "Proteção de pessoas, património e espaços.",
 		icon: "shield",
 		items: ["CCTV", "GPS", "Cerca elétrica"],
+	},
+	{
+		code: "ENG",
+		title: "Engenharia de Software",
+		description: "Arquitetura e desenvolvimento de soluções digitais sob medida.",
+		icon: "code",
+		items: [
+			"Desenvolvimento web, mobile e desktop",
+			"APIs e integração de sistemas",
+			"Automação de processos",
+			"Soluções com Inteligência Artificial",
+		],
 	},
 	{
 		code: "GES",

@@ -173,6 +173,14 @@ export function serviceIcon(key: ServiceArea["icon"], props: IconProps) {
 					<rect width="7" height="7" x="3" y="14" rx="1" />
 				</svg>
 			);
+		case "code":
+			return (
+				<svg {...base(props)}>
+					<path d="m8 8-4 4 4 4" />
+					<path d="m16 8 4 4-4 4" />
+					<path d="m13 5-2 14" />
+				</svg>
+			);
 	}
 }
 
