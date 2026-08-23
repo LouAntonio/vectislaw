@@ -7,7 +7,7 @@ import { ServiceCard } from "@/app/components/ServiceCard";
 export const metadata: Metadata = {
 	title: "Serviços",
 	description:
-		"Sete áreas de actuação da Papiros Autêntico: audiovisual, transporte, ambiente, manutenção, comércio, segurança e gestão.",
+		"Oito áreas de actuação da Papiros Autêntico: audiovisual, transporte, ambiente, manutenção, comércio, segurança, gestão e engenharia de software.",
 	alternates: {
 		canonical: "/servicos",
 	},
@@ -18,7 +18,7 @@ export default function ServicosPage() {
 		<>
 			<PageHero
 				eyebrow="Áreas de actuação"
-				title="Sete frentes, uma só casa"
+				title="Oito frentes, uma só casa"
 				description="Do audiovisual à gestão, cada área tem serviços próprios e uma equipa pronta a responder. Escolha a área - ou todas."
 			>
 				<nav

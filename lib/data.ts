@@ -130,7 +130,8 @@ export const SERVICE_AREAS: ServiceArea[] = [
 	{
 		code: "ENG",
 		title: "Engenharia de Software",
-		description: "Arquitetura e desenvolvimento de soluções digitais sob medida.",
+		description:
+			"Arquitetura e desenvolvimento de soluções digitais sob medida.",
 		icon: "code",
 		items: [
 			"Desenvolvimento web, mobile e desktop",

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CONTACT } from "@/lib/data";
+import { CONTACT, SERVICE_AREAS } from "@/lib/data";
 import { PageHero } from "@/app/components/PageHero";
 import { Reveal } from "@/app/components/Reveal";
 import { ContactForm } from "@/app/components/ContactForm";
@@ -38,7 +38,19 @@ const channels = [
 	},
 ];
 
-export default function ContactoPage() {
+export default async function ContactoPage({
+	searchParams,
+}: {
+	searchParams: Promise<{ servico?: string | string[] }>;
+}) {
+	const params = await searchParams;
+	const servico = Array.isArray(params.servico)
+		? params.servico[0]
+		: params.servico;
+	const defaultSubject = SERVICE_AREAS.some((area) => area.title === servico)
+		? (servico ?? "")
+		: "";
+
 	return (
 		<>
 			<PageHero
@@ -91,16 +103,23 @@ export default function ContactoPage() {
 					</Reveal>
 
 					<Reveal delay={120}>
-						<div className="rounded-2xl border border-ink/10 bg-white p-6 sm:p-8">
+						<div
+							id="formulario"
+							className="scroll-mt-28 rounded-2xl border border-ink/10 bg-white p-6 sm:p-8"
+						>
 							<h2 className="font-display text-2xl tracking-tight text-ink">
 								Fale connosco
 							</h2>
 							<p className="mt-2 text-sm leading-relaxed text-ink/60">
 								Preencha os campos abaixo - a sua mensagem será
-								respondida o mais rápido possível.
+								respondida o mais rápido possível. Campos com{" "}
+								<span aria-hidden className="text-brass">
+									*
+								</span>{" "}
+								são obrigatórios.
 							</p>
 							<div className="mt-6">
-								<ContactForm />
+								<ContactForm defaultSubject={defaultSubject} />
 							</div>
 						</div>
 					</Reveal>

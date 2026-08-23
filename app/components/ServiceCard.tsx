@@ -36,7 +36,7 @@ export function ServiceCard({ area }: { area: ServiceArea }) {
 
 			<div className="mt-6 pt-1">
 				<Link
-					href="/contacto"
+					href={`/contacto?servico=${encodeURIComponent(area.title)}#formulario`}
 					className="inline-flex items-center gap-2 text-sm font-semibold text-teal transition-colors hover:text-ink"
 				>
 					Pedir este serviço

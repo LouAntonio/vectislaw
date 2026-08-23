@@ -26,14 +26,14 @@ import {
 export const metadata: Metadata = {
 	title: "Comércio e Prestação de Serviços",
 	description:
-		"Papiros Autêntico é uma empresa angolana de comércio e prestação de serviços: audiovisual, transporte, ambiente, manutenção, comércio, segurança e gestão.",
+		"Papiros Autêntico é uma empresa angolana de comércio e prestação de serviços: audiovisual, transporte, ambiente, manutenção, comércio, segurança, gestão e engenharia de software.",
 	alternates: {
 		canonical: "/",
 	},
 	openGraph: {
 		title: "Papiros Autêntico - Comércio e Prestação de Serviços",
 		description:
-			"Sete áreas de actuação para o seu negócio em boas mãos: audiovisual, transporte, ambiente, manutenção, comércio, segurança e gestão.",
+			"Oito áreas de actuação para o seu negócio em boas mãos: audiovisual, transporte, ambiente, manutenção, comércio, segurança, gestão e engenharia de software.",
 		url: SITE_URL,
 		locale: "pt_AO",
 		type: "website",
@@ -52,7 +52,7 @@ export default function Home() {
 		telephone: CONTACT.phone,
 		sameAs: [CONTACT.whatsapp],
 		description:
-			"Empresa angolana de comércio e prestação de serviços em audiovisual, transporte, ambiente, manutenção, comércio, segurança e gestão.",
+			"Empresa angolana de comércio e prestação de serviços em audiovisual, transporte, ambiente, manutenção, comércio, segurança, gestão e engenharia de software.",
 	};
 
 	return (
@@ -78,7 +78,7 @@ export default function Home() {
 					<div className="max-w-3xl">
 						<Reveal>
 							<h1 className="font-display text-5xl leading-[1.02] tracking-tight text-paper sm:text-6xl lg:text-7xl">
-								Sete áreas.
+								Oito áreas.
 								<br />
 								Uma só casa.
 								<br />
@@ -91,8 +91,9 @@ export default function Home() {
 							<p className="mt-7 max-w-xl text-lg leading-relaxed text-paper/70">
 								Comércio e prestação de serviços em audiovisual,
 								transporte, ambiente, manutenção, comércio,
-								segurança e gestão. Soluções de elevada
-								qualidade, com profissionalismo e fiabilidade.
+								segurança, gestão e engenharia de software.
+								Soluções de elevada qualidade, com
+								profissionalismo e fiabilidade.
 							</p>
 						</Reveal>
 					</div>
@@ -128,7 +129,7 @@ export default function Home() {
 						<SectionHeading
 							eyebrow="Áreas de actuação"
 							title="O que fazemos"
-							description="Sete áreas de actuação, cada uma com serviços próprios e uma equipa dedicada a entregar resultados."
+							description="Oito áreas de actuação, cada uma com serviços próprios e uma equipa dedicada a entregar resultados."
 						/>
 					</Reveal>
 					<div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

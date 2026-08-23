@@ -15,12 +15,16 @@ const inputClass =
 
 type Status = "idle" | "loading" | "success" | "error";
 
-export function ContactForm() {
+export function ContactForm({
+	defaultSubject = "",
+}: {
+	defaultSubject?: string;
+}) {
 	const [form, setForm] = useState({
 		name: "",
 		email: "",
 		phone: "",
-		subject: "",
+		subject: defaultSubject,
 		message: "",
 	});
 	const [status, setStatus] = useState<Status>("idle");
@@ -74,7 +78,10 @@ export function ContactForm() {
 						htmlFor="cf-name"
 						className="mb-2 block text-sm font-semibold text-ink"
 					>
-						Nome
+						Nome{" "}
+						<span aria-hidden className="text-brass">
+							*
+						</span>
 					</label>
 					<input
 						id="cf-name"
@@ -92,7 +99,10 @@ export function ContactForm() {
 						htmlFor="cf-email"
 						className="mb-2 block text-sm font-semibold text-ink"
 					>
-						Email
+						Email{" "}
+						<span aria-hidden className="text-brass">
+							*
+						</span>
 					</label>
 					<input
 						id="cf-email"
@@ -112,7 +122,8 @@ export function ContactForm() {
 					htmlFor="cf-phone"
 					className="mb-2 block text-sm font-semibold text-ink"
 				>
-					Telefone
+					Telefone{" "}
+					<span className="font-normal text-ink/50">(opcional)</span>
 				</label>
 				<input
 					id="cf-phone"
@@ -130,7 +141,10 @@ export function ContactForm() {
 					htmlFor="cf-subject"
 					className="mb-2 block text-sm font-semibold text-ink"
 				>
-					Assunto
+					Assunto{" "}
+					<span aria-hidden className="text-brass">
+						*
+					</span>
 				</label>
 				<select
 					id="cf-subject"
@@ -155,7 +169,10 @@ export function ContactForm() {
 					htmlFor="cf-message"
 					className="mb-2 block text-sm font-semibold text-ink"
 				>
-					Mensagem
+					Mensagem{" "}
+					<span aria-hidden className="text-brass">
+						*
+					</span>
 				</label>
 				<textarea
 					id="cf-message"

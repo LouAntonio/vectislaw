@@ -30,7 +30,7 @@ export const metadata: Metadata = {
 		template: "%s · Papiros Autêntico",
 	},
 	description:
-		"Papiros Autêntico é uma empresa angolana de comércio e prestação de serviços: audiovisual, transporte, ambiente, manutenção, comércio, segurança e gestão.",
+		"Papiros Autêntico é uma empresa angolana de comércio e prestação de serviços: audiovisual, transporte, ambiente, manutenção, comércio, segurança, gestão e engenharia de software.",
 	alternates: {
 		canonical: "/",
 	},
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
 	openGraph: {
 		title: "Papiros Autêntico",
 		description:
-			"Comércio e prestação de serviços em sete áreas de actuação: audiovisual, transporte, ambiente, manutenção, comércio, segurança e gestão.",
+			"Comércio e prestação de serviços em oito áreas de actuação: audiovisual, transporte, ambiente, manutenção, comércio, segurança, gestão e engenharia de software.",
 		locale: "pt_AO",
 		type: "website",
 		url: SITE_URL,
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
 		card: "summary_large_image",
 		title: "Papiros Autêntico",
 		description:
-			"Comércio e prestação de serviços em sete áreas de actuação: audiovisual, transporte, ambiente, manutenção, comércio, segurança e gestão.",
+			"Comércio e prestação de serviços em oito áreas de actuação: audiovisual, transporte, ambiente, manutenção, comércio, segurança, gestão e engenharia de software.",
 	},
 };
 

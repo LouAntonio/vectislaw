@@ -59,7 +59,7 @@ export default function OgImage() {
 						letterSpacing: "-0.02em",
 					}}
 				>
-					Sete áreas.
+					Oito áreas.
 					{"\n"}Uma só casa.
 				</span>
 				<span
@@ -72,7 +72,8 @@ export default function OgImage() {
 					}}
 				>
 					Comércio e prestação de serviços em audiovisual, transporte,
-					ambiente, manutenção, comércio, segurança e gestão.
+					ambiente, manutenção, comércio, segurança, gestão e
+					engenharia de software.
 				</span>
 			</div>
 

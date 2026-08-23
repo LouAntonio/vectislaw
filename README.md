@@ -1,6 +1,6 @@
 # Papiros Autêntico
 
-Website institucional da **Papiros Autêntico**, empresa angolana de comércio e prestação de serviços, com atuação em sete áreas: audiovisual, transporte, ambiente, manutenção, comércio, segurança e gestão.
+Website institucional da **Papiros Autêntico**, empresa angolana de comércio e prestação de serviços, com atuação em oito áreas: audiovisual, transporte, ambiente, manutenção, comércio, segurança, gestão e engenharia de software.
 
 Construído com [Next.js](https://nextjs.org) (App Router), React e Tailwind CSS, com uma identidade visual própria — o tema _"documento autêntico"_ — assente numa paleta de cores ink/teal/mint/paper/brass e nas tipografias Fraunces, Archivo e Space Mono.
 
@@ -23,7 +23,7 @@ app/
 ├── sitemap.ts            # sitemap.xml gerado
 ├── opengraph-image.tsx   # Imagem de partilha (OG/Twitter) gerada dinamicamente
 ├── sobre/                # Sobre — apresentação, missão/visão e valores
-├── servicos/             # Serviços — as sete áreas de atuação
+├── servicos/             # Serviços — as oito áreas de atuação
 ├── portfolio/            # Portfólio — pranchas com filtro por área
 ├── contacto/             # Contactos — canais + formulário
 ├── api/contact/          # API Route (POST) que envia mensagens via Resend
@@ -84,7 +84,7 @@ Principais constantes:
 - `CONTACT` — telefone, WhatsApp e e-mail
 - `SITE_URL` — domínio público do site (usado no SEO)
 - `HERO_IMAGE` / `LETTER_URL` — caminho da imagem do hero e da carta de apresentação (placeholders)
-- `SERVICE_AREAS` — as sete áreas de atuação
+- `SERVICE_AREAS` — as oito áreas de atuação
 - `VALUES` — os seis valores da empresa
 - `PORTFOLIO` — pranchas do portfólio
 
