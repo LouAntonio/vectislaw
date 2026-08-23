@@ -9,7 +9,7 @@ export const COMPANY = {
 };
 
 export const LETTER_URL =
-	"https://res.cloudinary.com/u5znxqc5/image/upload/v1787506705/Carta_de_Apresenta%CC%A7a%CC%83o_Papiros_iaduh1.pdf";
+	"https://res.cloudinary.com/u5znxqc5/image/upload/v1787506705/Carta_de_Apresentac%CC%A7a%CC%83o_Papiros_iaduh1.pdf";
 
 // TODO: substituir por uma fotografia própria, se preferir
 export const HERO_IMAGE = "/images/hero.jpg";
