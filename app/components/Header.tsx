@@ -71,7 +71,7 @@ export function Header() {
 				className={cn(
 					"sticky top-0 z-50 h-16 transition-colors duration-300",
 					overHero
-						? "border-b border-transparent bg-transparent"
+						? "bg-transparent"
 						: "border-b border-ink/10 bg-paper/90 backdrop-blur",
 				)}
 			>
@@ -165,6 +165,12 @@ export function Header() {
 			<div
 				id="mobile-drawer"
 				inert={!open}
+				style={{
+					transition: open
+						? "transform 0.3s ease-out"
+						: "transform 0.3s ease-out, visibility 0s linear 0.3s",
+					visibility: open ? "visible" : "hidden",
+				}}
 				className={cn(
 					"ruled-paper fixed inset-y-0 right-0 z-[60] flex w-[85%] max-w-sm flex-col bg-paper shadow-2xl transition-transform duration-300 ease-out md:hidden",
 					open ? "translate-x-0" : "translate-x-full",
