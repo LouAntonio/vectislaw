@@ -83,7 +83,7 @@ Principais constantes:
 - `COMPANY` — nome e detalhes da marca
 - `CONTACT` — telefone, WhatsApp e e-mail
 - `SITE_URL` — domínio público do site (usado no SEO)
-- `HERO_IMAGE` / `LETTER_URL` — caminho da imagem do hero e da carta de apresentação (placeholders)
+- `HERO_IMAGE` — caminho da imagem do hero (placeholder) · `LETTER_URL` — PDF da carta de apresentação hospedado no Cloudinary
 - `SERVICE_AREAS` — as oito áreas de atuação
 - `VALUES` — os seis valores da empresa
 - `PORTFOLIO` — pranchas do portfólio

@@ -8,8 +8,8 @@ export const COMPANY = {
 	thankYou: "Muito obrigado",
 };
 
-// TODO: substituir pelo caminho real do ficheiro da carta de apresentação
-export const LETTER_URL = "/documentos/carta-de-apresentacao.pdf";
+export const LETTER_URL =
+	"https://res.cloudinary.com/u5znxqc5/image/upload/v1787506705/Carta_de_Apresenta%CC%A7a%CC%83o_Papiros_iaduh1.pdf";
 
 // TODO: substituir por uma fotografia própria, se preferir
 export const HERO_IMAGE = "/images/hero.jpg";

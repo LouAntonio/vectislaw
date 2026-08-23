@@ -98,7 +98,8 @@ export function Header() {
 				<div className="hidden md:block">
 					<a
 						href={LETTER_URL}
-						download
+						target="_blank"
+						rel="noopener noreferrer"
 						className="inline-flex items-center gap-2 rounded-full bg-teal px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ink"
 					>
 						<DownloadIcon className="h-4 w-4" />
@@ -167,7 +168,8 @@ export function Header() {
 						})}
 						<a
 							href={LETTER_URL}
-							download
+							target="_blank"
+							rel="noopener noreferrer"
 							onClick={() => setOpen(false)}
 							className="mt-4 inline-flex items-center justify-center gap-2 rounded-full bg-teal px-5 py-3 text-sm font-semibold text-white"
 						>
