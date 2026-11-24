@@ -35,7 +35,7 @@ export const metadata: Metadata = {
 		canonical: "/",
 	},
 	icons: {
-		icon: "/images/icon.png",
+		icon: "/images/logo.png",
 	},
 	robots: {
 		index: true,

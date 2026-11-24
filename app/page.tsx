@@ -65,7 +65,7 @@ export default function Home() {
 				type="application/ld+json"
 				dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
 			/>
-			<section className="relative -mt-16 flex min-h-[100vh] items-center overflow-hidden bg-ink">
+			<section className="relative flex min-h-[100vh] items-center overflow-hidden bg-ink">
 				<div
 					aria-hidden
 					className="absolute inset-0 bg-gradient-to-r from-ink via-ink/95 to-ink/80"

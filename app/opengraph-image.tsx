@@ -1,4 +1,7 @@
+/* eslint-disable @next/next/no-img-element -- ImageResponse (Satori) needs a plain img for the local base64 logo */
 import { ImageResponse } from "next/og";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 
 export const alt = "Vectis Law - Assessoria Jurídica Estratégica em Angola";
 export const size = {
@@ -8,6 +11,12 @@ export const size = {
 
 export const contentType = "image/png";
 
+const logoData = await readFile(
+	join(process.cwd(), "public/images/logo.png"),
+	"base64",
+);
+const logoSrc = `data:image/png;base64,${logoData}`;
+
 export default function OgImage() {
 	return new ImageResponse(
 		<div
@@ -16,77 +25,61 @@ export default function OgImage() {
 				height: "100%",
 				display: "flex",
 				flexDirection: "column",
-				justifyContent: "space-between",
-				padding: "64px 72px",
-				backgroundColor: "#16233F",
-				color: "#f7f8fa",
+				alignItems: "center",
+				justifyContent: "center",
+				padding: "48px 72px",
+				backgroundColor: "#ffffff",
+				color: "#16233F",
 			}}
 		>
+			<img src={logoSrc} alt="" width={260} height={260} />
 			<div
 				style={{
 					display: "flex",
+					flexDirection: "column",
 					alignItems: "center",
-					gap: "16px",
+					marginTop: "12px",
 				}}
 			>
 				<span
 					style={{
-						width: "18px",
-						height: "18px",
-						backgroundColor: "#7C8798",
-						borderRadius: "9999px",
-					}}
-				/>
-				<span
-					style={{
-						fontSize: "24px",
-						letterSpacing: "0.28em",
-						color: "#7C8798",
-						textTransform: "uppercase",
-					}}
-				>
-					Vectis Law
-				</span>
-			</div>
-
-			<div style={{ display: "flex", flexDirection: "column" }}>
-				<span
-					style={{
-						fontSize: "72px",
+						fontSize: "58px",
 						fontWeight: 700,
 						lineHeight: 1.05,
 						letterSpacing: "-0.02em",
+						textAlign: "center",
 					}}
 				>
 					Leveraging complex transactions.
 				</span>
 				<span
 					style={{
-						marginTop: "24px",
-						fontSize: "28px",
-						color: "#d9dee6",
+						marginTop: "20px",
+						fontSize: "26px",
+						color: "#7C8798",
 						lineHeight: 1.4,
-						maxWidth: "820px",
+						textAlign: "center",
+						maxWidth: "900px",
 					}}
 				>
 					Assessoria jurídica estratégica para investimentos e
 					operações complexas em Angola.
 				</span>
 			</div>
-
 			<div
 				style={{
 					display: "flex",
-					justifyContent: "space-between",
 					alignItems: "center",
-					borderTop: "1px solid rgba(247,248,250,0.2)",
-					paddingTop: "24px",
+					justifyContent: "center",
+					width: "100%",
+					marginTop: "36px",
+					paddingTop: "20px",
+					borderTop: "1px solid rgba(22,35,63,0.12)",
 					fontSize: "18px",
-					color: "#e8ecf2",
+					color: "#7C8798",
 				}}
 			>
-				<span>assessoria jurídica · angola</span>
-				<span style={{ color: "#7C8798" }}>soniabaiao@gmail.com</span>
+				<span>soniabaiao@gmail.com</span>
 			</div>
 		</div>,
 		{

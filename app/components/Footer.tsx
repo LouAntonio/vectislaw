@@ -9,13 +9,15 @@ export function Footer() {
 			<div className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8">
 				<div className="flex flex-col gap-10 md:flex-row md:justify-between">
 					<div className="max-w-sm">
-						<Image
-							src="/images/logo branco.png"
-							alt="Vectis Law"
-							width={1189}
-							height={290}
-							className="h-8 w-auto"
-						/>
+						<span className="inline-flex rounded-xl bg-white p-3">
+							<Image
+								src="/images/logo.png"
+								alt="Vectis Law"
+								width={2480}
+								height={2480}
+								className="h-12 w-auto"
+							/>
+						</span>
 						<p className="mt-5 text-sm leading-relaxed text-paper/60">
 							{COMPANY.name} — {COMPANY.tagline}. Assessoria
 							jurídica estratégica em Angola.
