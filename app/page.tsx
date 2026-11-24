@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import {
 	CONTACT,
-	HERO_IMAGE,
+	HOME_INTRO,
 	INTRO,
 	MISSION,
 	SERVICE_AREAS,
@@ -24,35 +23,40 @@ import {
 } from "@/app/components/icons";
 
 export const metadata: Metadata = {
-	title: "Comércio e Prestação de Serviços",
+	title: "Assessoria Jurídica Estratégica",
 	description:
-		"Papiros Autêntico é uma empresa angolana de comércio e prestação de serviços: audiovisual, transporte, ambiente, manutenção, comércio, segurança, gestão e engenharia de software.",
+		"Vectis Law presta assessoria jurídica estratégica para investimentos e operações complexas em Angola, e apoio contínuo às áreas operacionais das empresas.",
 	alternates: {
 		canonical: "/",
 	},
 	openGraph: {
-		title: "Papiros Autêntico - Comércio e Prestação de Serviços",
+		title: "Vectis Law - Assessoria Jurídica Estratégica",
 		description:
-			"Oito áreas de actuação para o seu negócio em boas mãos: audiovisual, transporte, ambiente, manutenção, comércio, segurança, gestão e engenharia de software.",
+			"Assessoria jurídica estratégica para investimentos e operações complexas em Angola.",
 		url: SITE_URL,
 		locale: "pt_AO",
 		type: "website",
-		siteName: "Papiros Autêntico",
+		siteName: "Vectis Law",
 	},
 };
 
 export default function Home() {
 	const jsonLd = {
 		"@context": "https://schema.org",
-		"@type": "Organization",
-		name: "Papiros Autêntico",
+		"@type": "LegalService",
+		name: "Vectis Law",
 		url: SITE_URL,
-		logo: `${SITE_URL}/images/logo.png`,
 		email: CONTACT.email,
 		telephone: CONTACT.phone,
-		sameAs: [CONTACT.whatsapp],
+		address: {
+			"@type": "PostalAddress",
+			streetAddress:
+				"Rua Lacerda Pintor n.º 5, Bairro Coqueiros, Ingombota",
+			addressLocality: "Luanda",
+			addressCountry: "AO",
+		},
 		description:
-			"Empresa angolana de comércio e prestação de serviços em audiovisual, transporte, ambiente, manutenção, comércio, segurança, gestão e engenharia de software.",
+			"Assessoria jurídica estratégica para investimentos e operações complexas em Angola.",
 	};
 
 	return (
@@ -61,39 +65,21 @@ export default function Home() {
 				type="application/ld+json"
 				dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
 			/>
-			<section className="relative -mt-16 flex min-h-[100vh] items-center overflow-hidden">
-				<Image
-					src={HERO_IMAGE}
-					fill
-					priority
-					sizes="100vw"
-					alt=""
-					className="object-cover"
-				/>
+			<section className="relative -mt-16 flex min-h-[100vh] items-center overflow-hidden bg-ink">
 				<div
 					aria-hidden
-					className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/70 to-ink/45"
+					className="absolute inset-0 bg-gradient-to-r from-ink via-ink/95 to-ink/80"
 				/>
 				<div className="relative z-10 mx-auto w-full max-w-6xl px-5 pt-16 sm:px-8">
 					<div className="max-w-3xl">
 						<Reveal>
 							<h1 className="font-display text-5xl leading-[1.02] tracking-tight text-paper sm:text-6xl lg:text-7xl">
-								Oito áreas.
-								<br />
-								Uma só casa.
-								<br />
-								<span className="text-brass">
-									O seu negócio em boas mãos.
-								</span>
+								Leveraging complex transactions.
 							</h1>
 						</Reveal>
 						<Reveal delay={90}>
 							<p className="mt-7 max-w-xl text-lg leading-relaxed text-paper/70">
-								Comércio e prestação de serviços em audiovisual,
-								transporte, ambiente, manutenção, comércio,
-								segurança, gestão e engenharia de software.
-								Soluções de elevada qualidade, com
-								profissionalismo e fiabilidade.
+								{HOME_INTRO}
 							</p>
 						</Reveal>
 					</div>
@@ -103,8 +89,8 @@ export default function Home() {
 			<section className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
 				<Reveal>
 					<SectionHeading
-						eyebrow="Quem somos"
-						title="Uma empresa, muitas capacidades"
+						eyebrow="O escritório"
+						title="Uma referência em Angola"
 					/>
 					<blockquote className="mt-10 max-w-4xl border-l-2 border-brass pl-6 sm:pl-8">
 						<p className="font-display text-lg leading-relaxed tracking-tight text-ink sm:text-xl">
@@ -127,40 +113,15 @@ export default function Home() {
 				<div className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
 					<Reveal>
 						<SectionHeading
-							eyebrow="Áreas de actuação"
-							title="O que fazemos"
-							description="Oito áreas de actuação, cada uma com serviços próprios e uma equipa dedicada a entregar resultados."
+							eyebrow="Os nossos valores"
+							title="Uma carta de princípios"
+							description="Cinco compromissos que orientam cada parecer e cada relação que construímos."
 						/>
 					</Reveal>
-					<div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-						{SERVICE_AREAS.slice(0, 3).map((area, index) => (
-							<Reveal key={area.code} delay={index * 60}>
-								<ServiceCard area={area} />
-							</Reveal>
-						))}
-					</div>
-					<Reveal delay={180}>
-						<Link
-							href="/servicos"
-							className="group mx-auto mt-6 flex max-w-md flex-col items-center justify-between rounded-2xl bg-ink p-7 text-center text-paper transition-colors hover:bg-teal sm:p-8"
-						>
-							<div>
-								<span className="font-mono text-xs font-bold tracking-[0.2em] text-brass">
-									E muito mais
-								</span>
-								<h3 className="mt-6 font-display text-2xl tracking-tight">
-									Veja todas as áreas
-								</h3>
-								<p className="mt-2 text-sm leading-relaxed text-paper/60">
-									Transporte, ambiente, segurança e gestão — e
-									todo o resto que a sua operação precisar.
-								</p>
-							</div>
-							<span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white">
-								Ver todos os serviços
-								<ArrowIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-							</span>
-						</Link>
+					<Reveal delay={120}>
+						<div className="mt-14">
+							<ValueList values={VALUES} />
+						</div>
 					</Reveal>
 				</div>
 			</section>
@@ -168,15 +129,40 @@ export default function Home() {
 			<section className="mx-auto w-full max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
 				<Reveal>
 					<SectionHeading
-						eyebrow="Os nossos valores"
-						title="Uma carta de princípios"
-						description="Seis compromissos que orientam cada serviço e cada relação que construímos."
+						eyebrow="Áreas de actuação"
+						title="O que fazemos"
+						description="Nove áreas de actuação, desde o apoio operacional contínuo às operações de maior complexidade."
 					/>
 				</Reveal>
-				<Reveal delay={120}>
-					<div className="mt-14">
-						<ValueList values={VALUES} />
-					</div>
+				<div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+					{SERVICE_AREAS.slice(0, 3).map((area, index) => (
+						<Reveal key={area.code} delay={index * 60}>
+							<ServiceCard area={area} />
+						</Reveal>
+					))}
+				</div>
+				<Reveal delay={180}>
+					<Link
+						href="/servicos"
+						className="group mx-auto mt-6 flex max-w-md flex-col items-center justify-between rounded-2xl bg-ink p-7 text-center text-paper transition-colors hover:bg-teal sm:p-8"
+					>
+						<div>
+							<span className="font-mono text-xs font-bold tracking-[0.2em] text-brass">
+								E muito mais
+							</span>
+							<h3 className="mt-6 font-display text-2xl tracking-tight">
+								Veja todas as áreas
+							</h3>
+							<p className="mt-2 text-sm leading-relaxed text-paper/60">
+								Fusões e aquisições, financiamento de projectos,
+								imobiliário e todo o apoio operacional.
+							</p>
+						</div>
+						<span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-white">
+							Ver todas as áreas
+							<ArrowIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+						</span>
+					</Link>
 				</Reveal>
 			</section>
 

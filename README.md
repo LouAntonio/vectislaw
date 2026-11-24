@@ -1,6 +1,6 @@
-# Papiros Autêntico
+# Vectis Law
 
-Website institucional da **Papiros Autêntico**, empresa angolana de comércio e prestação de serviços, com atuação em oito áreas: audiovisual, transporte, ambiente, manutenção, comércio, segurança, gestão e engenharia de software.
+Website institucional da **Vectis Law**, sociedade de advogados focada em assessoria jurídica estratégica para investimentos e operações complexas em Angola.
 
 Construído com [Next.js](https://nextjs.org) (App Router), React e Tailwind CSS, com uma identidade visual própria — o tema _"documento autêntico"_ — assente numa paleta de cores ink/teal/mint/paper/brass e nas tipografias Fraunces, Archivo e Space Mono.
 
@@ -17,14 +17,13 @@ Construído com [Next.js](https://nextjs.org) (App Router), React e Tailwind CSS
 ```
 app/
 ├── layout.tsx            # Layout raiz (Header/Footer, fontes, metadata/SEO global)
-├── page.tsx              # Página inicial (hero, missão/visão, áreas, valores, CTA)
+├── page.tsx              # Página inicial (hero, escritório, missão/visão, valores, CTA)
 ├── not-found.tsx         # Página 404
 ├── robots.ts             # robots.txt gerado
 ├── sitemap.ts            # sitemap.xml gerado
 ├── opengraph-image.tsx   # Imagem de partilha (OG/Twitter) gerada dinamicamente
-├── sobre/                # Sobre — apresentação, missão/visão e valores
-├── servicos/             # Serviços — as oito áreas de atuação
-├── portfolio/            # Portfólio — pranchas com filtro por área
+├── sobre/                # Sobre — escritório, Sónia Baião, missão/visão, valores
+├── servicos/             # Áreas de actuação — departamento externo, investimento, prática
 ├── contacto/             # Contactos — canais + formulário
 ├── api/contact/          # API Route (POST) que envia mensagens via Resend
 └── components/           # Componentes reutilizáveis (Reveal, SectionHeading, etc.)
@@ -81,12 +80,11 @@ Todo o conteúdo editorial (empresa, contactos, áreas de atuação, valores e p
 Principais constantes:
 
 - `COMPANY` — nome e detalhes da marca
-- `CONTACT` — telefone, WhatsApp e e-mail
+- `CONTACT` — telefone, WhatsApp, e-mail e morada
 - `SITE_URL` — domínio público do site (usado no SEO)
-- `HERO_IMAGE` — caminho da imagem do hero (placeholder) · `LETTER_URL` — PDF da carta de apresentação hospedado no Cloudinary
-- `SERVICE_AREAS` — as oito áreas de atuação
-- `VALUES` — os seis valores da empresa
-- `PORTFOLIO` — pranchas do portfólio
+- `SERVICE_AREAS` — as áreas de actuação
+- `VALUES` — os valores da empresa
+- `EXTERNAL_DEPARTMENT_AREAS`, `FOREIGN_INVESTMENT_ITEMS`, `SONIA_PARAGRAPHS`, `HOW_WE_WORK` — conteúdo institucional
 
 ## SEO
 

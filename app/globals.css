@@ -8,13 +8,13 @@
 }
 
 @theme {
-	--color-ink: #003f46;
-	--color-ink-soft: #0e4f57;
-	--color-teal: #00877c;
-	--color-mint: #d9f0ea;
-	--color-mint-deep: #bfe5db;
-	--color-paper: #f3faf8;
-	--color-brass: #c9a227;
+	--color-ink: #16233f;
+	--color-ink-soft: #1f2f52;
+	--color-teal: #7c8798;
+	--color-mint: #e8ecf2;
+	--color-mint-deep: #d9dee6;
+	--color-paper: #f7f8fa;
+	--color-brass: #7c8798;
 }
 
 html {

@@ -7,13 +7,13 @@ type ContactEmailData = {
 };
 
 const BRAND = {
-	ink: "#003f46",
-	inkSoft: "#0e4f57",
-	teal: "#00877c",
-	mint: "#d9f0ea",
-	paper: "#f3faf8",
-	brass: "#c9a227",
-	hairline: "rgba(0,63,70,0.12)",
+	ink: "#16233F",
+	inkSoft: "#1f2f52",
+	teal: "#7C8798",
+	mint: "#e8ecf2",
+	paper: "#f7f8fa",
+	brass: "#7C8798",
+	hairline: "rgba(22,35,63,0.12)",
 };
 
 function field(label: string, value: string) {
@@ -36,7 +36,7 @@ export function buildContactEmailHtml(data: ContactEmailData): string {
 					<table width="600" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;max-width:600px;border-collapse:collapse;">
 						<tr>
 							<td style="background:${BRAND.ink};padding:28px 32px;border-radius:14px 14px 0 0;">
-								<div style="font-family:Georgia,'Times New Roman',serif;font-size:24px;letter-spacing:0.3px;color:#ffffff;">Papiros Autêntico</div>
+								<div style="font-family:Georgia,'Times New Roman',serif;font-size:24px;letter-spacing:0.3px;color:#ffffff;">Vectis Law</div>
 								<div style="width:44px;height:3px;background:${BRAND.brass};margin-top:10px;border-radius:2px;"></div>
 							</td>
 						</tr>
@@ -57,7 +57,7 @@ export function buildContactEmailHtml(data: ContactEmailData): string {
 						</tr>
 						<tr>
 							<td style="background:${BRAND.paper};padding:22px 32px;border:1px solid ${BRAND.hairline};border-radius:0 0 14px 14px;font-family:Helvetica,Arial,sans-serif;font-size:12px;color:${BRAND.inkSoft};">
-								Papiros Autêntico &middot; +244 930 227 193 &middot; geralpapiros@gmail.com
+								Vectis Law &middot; +244 923 595 714 &middot; soniabaiao@gmail.com
 							</td>
 						</tr>
 					</table>

@@ -1,5 +1,12 @@
 import type { Metadata } from "next";
-import { INTRO, MISSION, VALUES, VISION } from "@/lib/data";
+import {
+	HOW_WE_WORK,
+	MISSION,
+	OFFICE,
+	SONIA_PARAGRAPHS,
+	VALUES,
+	VISION,
+} from "@/lib/data";
 import { PageHero } from "@/app/components/PageHero";
 import { Reveal } from "@/app/components/Reveal";
 import { SectionHeading } from "@/app/components/SectionHeading";
@@ -10,7 +17,7 @@ import { ArrowIcon, PhoneIcon } from "@/app/components/icons";
 export const metadata: Metadata = {
 	title: "Sobre",
 	description:
-		"Conheça a Papiros Autêntico: introdução, missão, visão e os seis valores que orientam o nosso trabalho.",
+		"Conheça a Vectis Law: o escritório, a sua fundadora Sónia Baião, missão, visão, valores e forma de trabalhar.",
 	alternates: {
 		canonical: "/sobre",
 	},
@@ -21,22 +28,22 @@ export default function SobrePage() {
 		<>
 			<PageHero
 				eyebrow="Sobre nós"
-				title="Quem somos"
-				description="Uma empresa angolana de comércio e prestação de serviços, dedicada a fornecer soluções de elevada qualidade para diversos sectores de actividade."
+				title="O escritório"
+				description="A Vectis Law nasce de 19 anos de experiência no aconselhamento a grupos multinacionais e organizações orientadas para o investimento em Angola."
 			/>
 
 			<section className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
 				<Reveal>
 					<SectionHeading
-						eyebrow="Introdução"
-						title="Uma empresa, muitas capacidades"
+						eyebrow="O escritório"
+						title="Um ponto de apoio sólido"
 					/>
 					<blockquote className="mt-10 max-w-4xl border-l-2 border-brass pl-6 sm:pl-8">
 						<p className="font-display text-lg leading-relaxed tracking-tight text-ink sm:text-xl">
 							<span aria-hidden className="text-brass">
 								&ldquo;
 							</span>
-							{INTRO}
+							{OFFICE}
 							<span aria-hidden className="text-brass">
 								&rdquo;
 							</span>
@@ -53,15 +60,60 @@ export default function SobrePage() {
 				<div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
 					<Reveal>
 						<SectionHeading
-							eyebrow="Os nossos valores"
-							title="Uma carta de princípios"
-							description="Seis compromissos que orientam cada serviço e cada relação que construímos."
+							eyebrow="Sónia Baião"
+							title="Sobre Sónia Baião"
+						/>
+					</Reveal>
+					<div className="mt-10 max-w-4xl space-y-6">
+						{SONIA_PARAGRAPHS.map((paragraph, index) => (
+							<Reveal key={index} delay={index * 80}>
+								<p className="font-display text-lg leading-relaxed tracking-tight text-ink sm:text-xl">
+									{paragraph}
+								</p>
+							</Reveal>
+						))}
+					</div>
+				</div>
+			</section>
+
+			<section className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+				<Reveal>
+					<SectionHeading
+						eyebrow="Os nossos valores"
+						title="Uma carta de princípios"
+						description="Cinco compromissos que orientam cada parecer e cada relação que construímos."
+					/>
+				</Reveal>
+				<Reveal delay={120}>
+					<div className="mt-14">
+						<ValueList values={VALUES} />
+					</div>
+				</Reveal>
+			</section>
+
+			<section className="bg-white">
+				<div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+					<Reveal>
+						<SectionHeading
+							eyebrow="Como trabalhamos"
+							title="Método e compromisso"
 						/>
 					</Reveal>
 					<Reveal delay={120}>
-						<div className="mt-14">
-							<ValueList values={VALUES} />
-						</div>
+						<ul className="mt-10 max-w-4xl space-y-4">
+							{HOW_WE_WORK.map((item) => (
+								<li
+									key={item}
+									className="flex items-start gap-3 text-base leading-relaxed text-ink/80"
+								>
+									<span
+										aria-hidden
+										className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brass"
+									/>
+									{item}
+								</li>
+							))}
+						</ul>
 					</Reveal>
 				</div>
 			</section>

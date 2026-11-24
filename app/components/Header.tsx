@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { CONTACT, LETTER_URL, NAV } from "@/lib/data";
+import { CONTACT, NAV } from "@/lib/data";
 import { cn } from "@/lib/cn";
 import { DownloadIcon } from "./icons";
 
@@ -20,7 +20,7 @@ function Logo({
 			href="/"
 			onClick={onClick}
 			className="flex items-center"
-			aria-label="Papiros Autêntico - Início"
+			aria-label="Vectis Law - Início"
 		>
 			<Image
 				src={
@@ -28,7 +28,7 @@ function Logo({
 						? "/images/logo branco.png"
 						: "/images/Logo black.png"
 				}
-				alt="Papiros Autêntico"
+				alt="Vectis Law"
 				width={1189}
 				height={290}
 				className="h-7 w-auto sm:h-8"
@@ -110,15 +110,15 @@ export function Header() {
 					</nav>
 
 					<div className="hidden md:block">
-						<a
-							href={LETTER_URL}
-							target="_blank"
-							rel="noopener noreferrer"
-							className="inline-flex items-center gap-2 rounded-full bg-teal px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-ink"
+						<button
+							type="button"
+							disabled
+							aria-disabled="true"
+							className="inline-flex cursor-not-allowed items-center gap-2 rounded-full bg-teal px-5 py-2.5 text-sm font-semibold text-white opacity-60"
 						>
 							<DownloadIcon className="h-4 w-4" />
 							Carta de Apresentação
-						</a>
+						</button>
 					</div>
 
 					<button
@@ -242,16 +242,15 @@ export function Header() {
 				</nav>
 
 				<div className="shrink-0 space-y-4 border-t border-brass/40 px-5 py-6">
-					<a
-						href={LETTER_URL}
-						target="_blank"
-						rel="noopener noreferrer"
-						onClick={() => setOpen(false)}
-						className="flex items-center justify-center gap-2 rounded-full bg-teal px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-ink"
+					<button
+						type="button"
+						disabled
+						aria-disabled="true"
+						className="flex cursor-not-allowed items-center justify-center gap-2 rounded-full bg-teal px-5 py-3 text-sm font-semibold text-white opacity-60"
 					>
 						<DownloadIcon className="h-4 w-4" />
 						Carta de Apresentação
-					</a>
+					</button>
 					<p className="space-y-1 font-mono text-xs leading-relaxed text-ink/60">
 						<a
 							href={CONTACT.emailHref}

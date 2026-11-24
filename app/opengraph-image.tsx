@@ -1,7 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt =
-	"Papiros Autêntico - Comércio e Prestação de Serviços em sete áreas de actuação";
+export const alt = "Vectis Law - Assessoria Jurídica Estratégica em Angola";
 export const size = {
 	width: 1200,
 	height: 630,
@@ -19,8 +18,8 @@ export default function OgImage() {
 				flexDirection: "column",
 				justifyContent: "space-between",
 				padding: "64px 72px",
-				backgroundColor: "#003f46",
-				color: "#f3faf8",
+				backgroundColor: "#16233F",
+				color: "#f7f8fa",
 			}}
 		>
 			<div
@@ -34,7 +33,7 @@ export default function OgImage() {
 					style={{
 						width: "18px",
 						height: "18px",
-						backgroundColor: "#c9a227",
+						backgroundColor: "#7C8798",
 						borderRadius: "9999px",
 					}}
 				/>
@@ -42,11 +41,11 @@ export default function OgImage() {
 					style={{
 						fontSize: "24px",
 						letterSpacing: "0.28em",
-						color: "#c9a227",
+						color: "#7C8798",
 						textTransform: "uppercase",
 					}}
 				>
-					Papiros Autêntico
+					Vectis Law
 				</span>
 			</div>
 
@@ -59,21 +58,19 @@ export default function OgImage() {
 						letterSpacing: "-0.02em",
 					}}
 				>
-					Oito áreas.
-					{"\n"}Uma só casa.
+					Leveraging complex transactions.
 				</span>
 				<span
 					style={{
 						marginTop: "24px",
 						fontSize: "28px",
-						color: "#bfe5db",
+						color: "#d9dee6",
 						lineHeight: 1.4,
 						maxWidth: "820px",
 					}}
 				>
-					Comércio e prestação de serviços em audiovisual, transporte,
-					ambiente, manutenção, comércio, segurança, gestão e
-					engenharia de software.
+					Assessoria jurídica estratégica para investimentos e
+					operações complexas em Angola.
 				</span>
 			</div>
 
@@ -82,14 +79,14 @@ export default function OgImage() {
 					display: "flex",
 					justifyContent: "space-between",
 					alignItems: "center",
-					borderTop: "1px solid rgba(243,250,248,0.2)",
+					borderTop: "1px solid rgba(247,248,250,0.2)",
 					paddingTop: "24px",
 					fontSize: "18px",
-					color: "#d9f0ea",
+					color: "#e8ecf2",
 				}}
 			>
-				<span>comércio · prestação de serviços · angola</span>
-				<span style={{ color: "#c9a227" }}>geralpapiros@gmail.com</span>
+				<span>assessoria jurídica · angola</span>
+				<span style={{ color: "#7C8798" }}>soniabaiao@gmail.com</span>
 			</div>
 		</div>,
 		{

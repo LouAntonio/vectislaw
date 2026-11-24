@@ -11,14 +11,14 @@ export function Footer() {
 					<div className="max-w-sm">
 						<Image
 							src="/images/logo branco.png"
-							alt="Papiros Autêntico"
+							alt="Vectis Law"
 							width={1189}
 							height={290}
 							className="h-8 w-auto"
 						/>
 						<p className="mt-5 text-sm leading-relaxed text-paper/60">
-							{COMPANY.name} - comércio e prestação de serviços em
-							oito áreas de actuação. {CONTACT.tagline}.
+							{COMPANY.name} — {COMPANY.tagline}. Assessoria
+							jurídica estratégica em Angola.
 						</p>
 					</div>
 
@@ -62,6 +62,10 @@ export function Footer() {
 									<MailIcon className="h-4 w-4 text-teal" />
 									{CONTACT.email}
 								</a>
+							</li>
+							<li className="flex items-start gap-3 text-paper/70">
+								<span className="mt-0.5 text-teal">•</span>
+								<span>{CONTACT.address}</span>
 							</li>
 							<li>
 								<a

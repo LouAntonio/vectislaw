@@ -1,8 +1,8 @@
-export const SITE_URL = "https://papirosautentico.com";
+export const SITE_URL = "https://vectislawfirm.com";
 
 export const COMPANY = {
-	name: "Papiros Autêntico",
-	tagline: "Autêntico",
+	name: "Vectis Law",
+	tagline: "Leveraging complex transactions.",
 	letterTitle: "Carta de apresentação",
 	date: "Maio | 2026",
 	thankYou: "Muito obrigado",
@@ -11,7 +11,6 @@ export const COMPANY = {
 export const LETTER_URL =
 	"https://res.cloudinary.com/u5znxqc5/image/upload/v1787506705/Carta_de_Apresentac%CC%A7a%CC%83o_Papiros_iaduh1.pdf";
 
-// TODO: substituir por uma fotografia própria, se preferir
 export const HERO_IMAGE = "/images/hero.jpg";
 
 export const DEVELOPER = {
@@ -20,30 +19,34 @@ export const DEVELOPER = {
 };
 
 export const CONTACT = {
-	phone: "+244 930 227 193",
-	phoneHref: "tel:+244930227193",
-	whatsapp: "https://wa.me/244930227193",
-	email: "geralpapiros@gmail.com",
-	emailHref: "mailto:geralpapiros@gmail.com",
-	tagline: "Visite-nos para um atendimento personalizado",
+	phone: "+244 923 595 714",
+	phoneHref: "tel:+244923595714",
+	whatsapp: "https://wa.me/244923595714",
+	email: "soniabaiao@gmail.com",
+	emailHref: "mailto:soniabaiao@gmail.com",
+	address:
+		"Rua Lacerda Pintor n.º 5, Bairro Coqueiros, Ingombota, Luanda, Angola",
+	tagline: "Assessoria jurídica estratégica em Angola",
 };
 
 export const NAV = [
 	{ href: "/", label: "Início" },
 	{ href: "/sobre", label: "Sobre" },
-	{ href: "/servicos", label: "Serviços" },
-	{ href: "/portfolio", label: "Portfólio" },
+	{ href: "/servicos", label: "Áreas de Actuação" },
 	{ href: "/contacto", label: "Contactos" },
 ];
 
+export const HOME_INTRO =
+	"Assessoria jurídica estratégica para investimentos e operações complexas em Angola, e apoio contínuo às áreas operacionais das empresas, como o seu departamento jurídico externo.";
+
 export const INTRO =
-	"A Papiros Autêntico é uma empresa especializada nas áreas de comércio e prestação de serviços, dedicada a fornecer soluções de elevada qualidade para diversos sectores de actividade. Assente num forte compromisso com a excelência, a empresa pauta a sua actuação pela eficiência, profissionalismo e fiabilidade, assegurando produtos e serviços que respondem de forma eficaz às exigências e necessidades do mercado.";
+	"A Vectis Law nasce de 19 anos de experiência no aconselhamento a grupos multinacionais e organizações orientadas para o investimento em Angola. O nome vem do latim vectis, «alavanca»: um ponto de apoio sólido que permite mover operações de grande dimensão com precisão. É esse o papel que queremos ter junto dos nossos clientes, estruturando e negociando operações complexas de forma segura e eficiente.";
 
 export const MISSION =
-	"Fornecer soluções de excelência nas áreas de comércio e prestação de serviços, através de produtos e serviços de elevada qualidade, contribuindo para o crescimento e sucesso dos nossos clientes, com profissionalismo, eficiência e compromisso contínuo com a satisfação do mercado.";
+	"Prestar assessoria jurídica rigorosa e pragmática a investidores, empresas e grupos que operam em Angola, transformando operações complexas em decisões seguras. Acompanhamos cada cliente com proximidade, independência e sentido de negócio, para que o direito seja um instrumento de crescimento e não um obstáculo.";
 
 export const VISION =
-	"Ser uma referência no sector do comércio e prestação de serviços, destacando-se pela inovação, confiança, qualidade e capacidade de oferecer soluções sustentáveis e competitivas, tanto a nível nacional como internacional.";
+	"Ser uma referência em Angola na assessoria jurídica a operações de investimento, fusões e aquisições e financiamento de projectos, reconhecida pela confiança, pela qualidade técnica e pela capacidade de aliar o rigor jurídico à visão estratégica do negócio.";
 
 export type ServiceArea = {
 	code: string;
@@ -63,93 +66,76 @@ export type ServiceArea = {
 
 export const SERVICE_AREAS: ServiceArea[] = [
 	{
-		code: "AUD",
-		title: "Audiovisual",
-		description: "Comunicação e imagem para marcas, eventos e equipas.",
-		icon: "camera",
-		items: [
-			"Serviços gráficos e fotografia",
-			"Vídeos",
-			"Account",
-			"Design",
-			"Comunicação e branding",
-		],
-	},
-	{
-		code: "TRN",
-		title: "Transporte",
+		code: "OPS",
+		title: "Apoio jurídico às áreas operacionais (outsourcing)",
 		description:
-			"Mobilidade segura, confortável e pontual para pessoas e empresas.",
-		icon: "van",
-		items: ["Aluguer de viaturas", "Serviço de transfer"],
-	},
-	{
-		code: "AMB",
-		title: "Ambiente",
-		description: "Cuidado com os espaços e com o meio urbano.",
-		icon: "leaf",
-		items: [
-			"Jardinagem",
-			"Paisagismo",
-			"Limpeza e desinfestação",
-			"Recolha de resíduos urbanos",
-		],
-	},
-	{
-		code: "MAN",
-		title: "Manutenção",
-		description:
-			"Operação contínua para os seus equipamentos e instalações.",
-		icon: "wrench",
-		items: [
-			"Veículos automóveis",
-			"Geradores",
-			"Ar condicionado",
-			"Canalização",
-		],
-	},
-	{
-		code: "COM",
-		title: "Comércio",
-		description:
-			"Materiais e bens essenciais, compra e venda com garantia.",
-		icon: "tag",
-		items: [
-			"Venda de material electrónico",
-			"Venda de material de escritório",
-			"Compra e venda de viaturas",
-		],
-	},
-	{
-		code: "SEG",
-		title: "Segurança",
-		description: "Proteção de pessoas, património e espaços.",
-		icon: "shield",
-		items: ["CCTV", "GPS", "Cerca elétrica"],
-	},
-	{
-		code: "ENG",
-		title: "Engenharia de Software",
-		description:
-			"Arquitetura e desenvolvimento de soluções digitais sob medida.",
-		icon: "code",
-		items: [
-			"Desenvolvimento web, mobile e desktop",
-			"APIs e integração de sistemas",
-			"Automação de processos",
-			"Soluções com Inteligência Artificial",
-		],
-	},
-	{
-		code: "GES",
-		title: "Gestão",
-		description: "Operação e administração orientadas a resultados.",
+			"Acompanhamento jurídico contínuo às funções operacionais das empresas, em regime de departamento jurídico externo.",
 		icon: "grid",
-		items: [
-			"Gestão de frota",
-			"Logística & procurement",
-			"Administração e consultoria",
-		],
+		items: [],
+	},
+	{
+		code: "MNA",
+		title: "Fusões e Aquisições (M&A)",
+		description:
+			"Due diligence, contratos de compra e venda de participações, acordos parassociais e reorganizações societárias.",
+		icon: "tag",
+		items: [],
+	},
+	{
+		code: "PRF",
+		title: "Financiamento de Projectos",
+		description:
+			"Estruturação e negociação de contratos, garantias e documentação de financiamento, com foco na bancabilidade.",
+		icon: "wrench",
+		items: [],
+	},
+	{
+		code: "SOC",
+		title: "Direito Societário e Comercial",
+		description:
+			"Constituição e reestruturação de sociedades, joint ventures, contratos comerciais, de construção, de operação e manutenção e de fornecimento.",
+		icon: "grid",
+		items: [],
+	},
+	{
+		code: "GOV",
+		title: "Governação Societária e Compliance",
+		description:
+			"Modelos de governação, políticas internas, gestão de risco e assuntos regulatórios.",
+		icon: "shield",
+		items: [],
+	},
+	{
+		code: "INV",
+		title: "Investimento Privado e Estrangeiro",
+		description:
+			"Enquadramento e acompanhamento de projectos de investimento junto das entidades competentes, incluindo a entrada de investidores estrangeiros em Angola.",
+		icon: "van",
+		items: [],
+	},
+	{
+		code: "NRG",
+		title: "Energia, Petróleo & Gás e Infra-Estruturas",
+		description:
+			"Apoio jurídico ao desenvolvimento, financiamento e execução de projectos.",
+		icon: "wrench",
+		items: [],
+	},
+	{
+		code: "IMB",
+		title: "Direito Imobiliário",
+		description:
+			"Aquisição, regularização e registo de activos imobiliários.",
+		icon: "tag",
+		items: [],
+	},
+	{
+		code: "RES",
+		title: "Reestruturação Financeira, Contratação Pública e Direito Fiscal e Administrativo",
+		description:
+			"Reestruturação financeira, contratação pública, direito fiscal e administrativo.",
+		icon: "code",
+		items: [],
 	},
 ];
 
@@ -161,34 +147,29 @@ export type Value = {
 
 export const VALUES: Value[] = [
 	{
-		icon: "star",
-		title: "Excelência",
-		text: "Actuar com elevados padrões de qualidade em todos os serviços e produtos oferecidos.",
-	},
-	{
-		icon: "check",
-		title: "Compromisso",
-		text: "Honrar os compromissos assumidos com clientes, parceiros e colaboradores.",
-	},
-	{
 		icon: "scales",
-		title: "Integridade",
-		text: "Conduzir as actividades com ética, transparência e responsabilidade.",
-	},
-	{
-		icon: "zap",
-		title: "Eficiência",
-		text: "Garantir soluções rápidas, eficazes e orientadas para resultados.",
+		title: "Rigor técnico",
+		text: "Cada parecer, contrato e estrutura é trabalhado com profundidade e atenção ao detalhe.",
 	},
 	{
 		icon: "bulb",
-		title: "Inovação",
-		text: "Procurar continuamente novas soluções e melhorias para responder às exigências do mercado.",
+		title: "Visão de negócio",
+		text: "Soluções jurídicas pensadas para os objectivos comerciais do cliente.",
 	},
 	{
 		icon: "shield",
-		title: "Confiança",
-		text: "Construir relações sólidas e duradouras baseadas na credibilidade e no respeito mútuo.",
+		title: "Independência e ética profissional",
+		text: "Exercício da advocacia de acordo com o Estatuto da Ordem dos Advogados de Angola.",
+	},
+	{
+		icon: "check",
+		title: "Confidencialidade",
+		text: "Sigilo absoluto sobre toda a informação e documentação que nos é confiada.",
+	},
+	{
+		icon: "zap",
+		title: "Clareza e proximidade",
+		text: "Linguagem simples, comunicação directa e disponibilidade para decidir em tempo útil.",
 	},
 ];
 
@@ -201,59 +182,45 @@ export type Plate = {
 	pattern: number;
 };
 
-export const PORTFOLIO: Plate[] = [
-	{
-		code: "AUD",
-		area: "Audiovisual",
-		title: "Identidade visual e campanhas",
-		description:
-			"Branding, fotografia e produção de vídeo para comunicar marcas com clareza e carácter.",
-		tags: ["Branding", "Fotografia", "Vídeo"],
-		pattern: 0,
-	},
-	{
-		code: "TRN",
-		area: "Transporte",
-		title: "Mobilidade para empresas",
-		description:
-			"Aluguer de viaturas e serviço de transfer para eventos, equipas e logística diária.",
-		tags: ["Aluguer", "Transfer", "Eventos"],
-		pattern: 1,
-	},
-	{
-		code: "AMB",
-		area: "Ambiente",
-		title: "Espaços verdes e urbanos",
-		description:
-			"Jardinagem, paisagismo e gestão de resíduos para manter espaços limpos e bem cuidados.",
-		tags: ["Jardinagem", "Paisagismo", "Resíduos"],
-		pattern: 2,
-	},
-	{
-		code: "MAN",
-		area: "Manutenção",
-		title: "Equipamentos sempre a operar",
-		description:
-			"Manutenção de viaturas, geradores, ar condicionado e canalização, com resposta rápida.",
-		tags: ["Viaturas", "Geradores", "AVAC"],
-		pattern: 3,
-	},
-	{
-		code: "COM",
-		area: "Comércio",
-		title: "Materiais e bens essenciais",
-		description:
-			"Material electrónico e de escritório, além de compra e venda de viaturas com garantia.",
-		tags: ["Electrónica", "Escritório", "Viaturas"],
-		pattern: 4,
-	},
-	{
-		code: "SEG",
-		area: "Segurança",
-		title: "Proteção completa",
-		description:
-			"Videovigilância, localização por GPS e cercas elétricas para proteger pessoas e património.",
-		tags: ["CCTV", "GPS", "Cerca elétrica"],
-		pattern: 5,
-	},
+export const PORTFOLIO: Plate[] = [];
+
+export const OFFICE =
+	"A Vectis Law nasce de 19 anos de experiência no aconselhamento a grupos multinacionais e organizações orientadas para o investimento em Angola. O nome vem do latim vectis, «alavanca»: um ponto de apoio sólido que permite mover operações de grande dimensão com precisão. É esse o papel que queremos ter junto dos nossos clientes, estruturando e negociando operações complexas de forma segura e eficiente.";
+
+export const EXTERNAL_DEPARTMENT_INTRO =
+	"Para além das operações de maior complexidade, a Vectis Law presta apoio e acompanhamento jurídico contínuo às áreas operacionais das empresas em Angola, funcionando como o seu departamento jurídico em regime de outsourcing. Integramo-nos na rotina da empresa, respondemos às necessidades do dia-a-dia de cada área e antecipamos os riscos antes de se tornarem litígios, com um interlocutor único e custos previsíveis através de avenças mensais.";
+
+export const EXTERNAL_DEPARTMENT_AREAS = [
+	"Administrativo: licenciamento, autorizações e relação com as entidades públicas e reguladoras.",
+	"Civil e comercial: contratos, cobranças, relações com clientes e fornecedores e resolução de litígios.",
+	"Laboral: contratos de trabalho, regulamentos internos, procedimentos disciplinares e contencioso laboral.",
+	"Fiscal: enquadramento e consultoria fiscal, relação com a administração tributária e contencioso tributário.",
+	"Societário: actas, deliberações, registos e secretariado societário.",
+	"Imobiliário: arrendamentos, aquisição, regularização e registo de imóveis.",
+	"Compliance e protecção de dados: políticas internas, prevenção de riscos e conformidade regulatória.",
+];
+
+export const FOREIGN_INVESTMENT_INTRO =
+	"Acompanhamos investidores estrangeiros e grupos internacionais que pretendem entrar, operar ou reestruturar a sua presença em Angola, desde a primeira análise de viabilidade jurídica até à operação corrente da empresa.";
+
+export const FOREIGN_INVESTMENT_ITEMS = [
+	"Entrada no mercado: escolha da estrutura jurídica (sociedade, sucursal ou parceria), constituição da entidade e licenciamento.",
+	"Investimento privado: enquadramento, registo e acompanhamento do projecto junto das entidades competentes, incluindo incentivos e benefícios aplicáveis.",
+	"Parcerias e joint ventures: negociação e documentação com parceiros locais e acordos parassociais.",
+	"Operação e repatriamento: enquadramento cambial e fiscal dos fluxos de capitais, dividendos e prestações de serviços entre Angola e o exterior.",
+	"Pessoas e instalação: contratação de trabalhadores, vistos e autorizações de trabalho para expatriados.",
+	"Coordenação internacional: articulação com os advogados e consultores das casas-mãe, incluindo, quando necessário, nos Emirados Árabes Unidos.",
+];
+
+export const SONIA_PARAGRAPHS = [
+	"Sónia Baião é advogada, inscrita na Ordem dos Advogados de Angola, e consultora jurídica sénior, com 19 anos de experiência em cargos executivos nas áreas de direito societário, imobiliário, fusões e aquisições, private equity, financiamento de projectos e reestruturação financeira.",
+	"Até Junho de 2026 liderou a função jurídica e de assuntos corporativos de um grupo de investimento com projectos nos sectores da energia, das infra-estruturas, das águas e da indústria, em operações que representaram investimentos superiores a mil milhões de dólares norte-americanos. Antes disso, durante 16 anos, criou de raiz e dirigiu o departamento jurídico de um dos maiores grupos industriais e imobiliários presentes em Angola, acompanhando joint ventures, aquisições, projectos de investimento privado e a regularização de um vasto património imobiliário.",
+	"É reconhecida pela capacidade de aliar uma sólida experiência jurídica a uma visão estratégica de negócio, e tem uma relação de longa data com investidores, instituições financeiras, entidades reguladoras e autoridades governamentais. É licenciada e mestre em Direito pela Faculdade de Direito da Universidade de Coimbra e trabalha em português e inglês.",
+];
+
+export const HOW_WE_WORK = [
+	"Acompanhamento directo: cada assunto é conduzido pessoalmente pela advogada responsável.",
+	"Orçamento prévio: honorários transparentes, apresentados por escrito antes do início dos trabalhos.",
+	"Sigilo profissional e responsabilidade: o aconselhamento é prestado por advogada inscrita na Ordem dos Advogados de Angola, com sujeição ao sigilo profissional e ao Estatuto da Ordem.",
+	"Foco no objectivo: compreender primeiro o negócio do cliente e só depois desenhar a solução jurídica.",
 ];

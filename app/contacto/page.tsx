@@ -8,7 +8,7 @@ import { MailIcon, PhoneIcon, WhatsAppIcon } from "@/app/components/icons";
 export const metadata: Metadata = {
 	title: "Contactos",
 	description:
-		"Fale com a Papiros Autêntico por telefone, WhatsApp ou email. Visite-nos para um atendimento personalizado.",
+		"Fale com a Vectis Law por telefone, WhatsApp ou email. Rua Lacerda Pintor n.º 5, Bairro Coqueiros, Ingombota, Luanda, Angola.",
 	alternates: {
 		canonical: "/contacto",
 	},
@@ -56,7 +56,7 @@ export default async function ContactoPage({
 			<PageHero
 				eyebrow="Contactos"
 				title="Fale connosco"
-				description="Prefere uma chamada, uma mensagem ou um formulário? Todos os caminhos chegam até nós - com atendimento personalizado."
+				description="Prefere uma chamada, uma mensagem ou um formulário? Todos os caminhos chegam até nós, com atendimento personalizado."
 			/>
 
 			<section className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
@@ -91,6 +91,14 @@ export default async function ContactoPage({
 									</a>
 								);
 							})}
+							<div className="rounded-2xl border border-ink/10 bg-white p-5">
+								<span className="block font-mono text-[11px] font-bold uppercase tracking-[0.24em] text-brass">
+									Morada
+								</span>
+								<span className="mt-1 block font-display text-lg tracking-tight text-ink">
+									{CONTACT.address}
+								</span>
+							</div>
 							<p className="rounded-2xl bg-ink p-6 text-paper">
 								<span className="font-mono text-[11px] font-bold uppercase tracking-[0.24em] text-brass">
 									Atendimento

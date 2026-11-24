@@ -26,11 +26,11 @@ const spaceMono = Space_Mono({
 export const metadata: Metadata = {
 	metadataBase: new URL(SITE_URL),
 	title: {
-		default: "Papiros Autêntico - Comércio e Prestação de Serviços",
-		template: "%s · Papiros Autêntico",
+		default: "Vectis Law - Assessoria Jurídica Estratégica",
+		template: "%s · Vectis Law",
 	},
 	description:
-		"Papiros Autêntico é uma empresa angolana de comércio e prestação de serviços: audiovisual, transporte, ambiente, manutenção, comércio, segurança, gestão e engenharia de software.",
+		"Vectis Law presta assessoria jurídica estratégica para investimentos e operações complexas em Angola, e apoio contínuo às áreas operacionais das empresas como departamento jurídico externo.",
 	alternates: {
 		canonical: "/",
 	},
@@ -42,24 +42,24 @@ export const metadata: Metadata = {
 		follow: true,
 	},
 	openGraph: {
-		title: "Papiros Autêntico",
+		title: "Vectis Law",
 		description:
-			"Comércio e prestação de serviços em oito áreas de actuação: audiovisual, transporte, ambiente, manutenção, comércio, segurança, gestão e engenharia de software.",
+			"Assessoria jurídica estratégica para investimentos e operações complexas em Angola.",
 		locale: "pt_AO",
 		type: "website",
 		url: SITE_URL,
-		siteName: "Papiros Autêntico",
+		siteName: "Vectis Law",
 	},
 	twitter: {
 		card: "summary_large_image",
-		title: "Papiros Autêntico",
+		title: "Vectis Law",
 		description:
-			"Comércio e prestação de serviços em oito áreas de actuação: audiovisual, transporte, ambiente, manutenção, comércio, segurança, gestão e engenharia de software.",
+			"Assessoria jurídica estratégica para investimentos e operações complexas em Angola.",
 	},
 };
 
 export const viewport: Viewport = {
-	themeColor: "#003f46",
+	themeColor: "#16233F",
 };
 
 export default function RootLayout({
