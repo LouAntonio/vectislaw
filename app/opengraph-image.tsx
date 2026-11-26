@@ -2,6 +2,7 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { COMPANY } from "@/lib/data";
 
 export const alt = "Vectis Law - Assessoria Jurídica Estratégica em Angola";
 export const size = {
@@ -50,7 +51,7 @@ export default function OgImage() {
 						textAlign: "center",
 					}}
 				>
-					Leveraging complex transactions.
+					{COMPANY.tagline}
 				</span>
 				<span
 					style={{

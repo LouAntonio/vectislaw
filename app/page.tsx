@@ -84,7 +84,7 @@ export default function Home() {
 					<div className="max-w-3xl">
 						<Reveal>
 							<h1 className="font-display text-5xl leading-[1.02] tracking-tight text-paper sm:text-6xl lg:text-7xl">
-								Leveraging complex transactions.
+								Vectis Law Firm
 							</h1>
 						</Reveal>
 						<Reveal delay={90}>

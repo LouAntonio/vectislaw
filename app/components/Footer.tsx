@@ -19,8 +19,8 @@ export function Footer() {
 							/>
 						</span>
 						<p className="mt-5 text-sm leading-relaxed text-paper/60">
-							{COMPANY.name} - {COMPANY.tagline}. Assessoria
-							jurídica estratégica em Angola.
+							{COMPANY.name} - Assessoria jurídica estratégica em
+							Angola.
 						</p>
 					</div>
 

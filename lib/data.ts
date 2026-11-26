@@ -2,7 +2,7 @@ export const SITE_URL = "https://vectislawfirm.com";
 
 export const COMPANY = {
 	name: "Vectis Law",
-	tagline: "Leveraging complex transactions.",
+	tagline: "Direito que acompanha o negócio.",
 	letterTitle: "Carta de apresentação",
 	date: "Maio | 2026",
 	thankYou: "Muito obrigado",

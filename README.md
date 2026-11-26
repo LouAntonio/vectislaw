@@ -94,6 +94,24 @@ Principais constantes:
 - JSON-LD (`Organization`) na página inicial
 - Página 404 marcada com `noindex`
 
+## Analytics
+
+O Vercel Web Analytics já está integrado em `app/layout.tsx` (`<Analytics />` de `@vercel/analytics/next`) e não requer variáveis de ambiente.
+
+Para activar a recolha de dados:
+
+1. No painel da [Vercel](https://vercel.com), abra o projeto e vá a **Analytics**.
+2. Clique em **Enable**.
+3. Faça deploy (`vercel --prod` ou push para a branch de produção).
+
+Alternativamente, com a Vercel CLI autenticada e o projeto ligado:
+
+```bash
+vercel project web-analytics enable
+```
+
+Os dados passam a aparecer no separador **Analytics** após o deploy. Em desenvolvimento (`NODE_ENV` diferente de `production`) o componente corre em modo debug e não envia eventos.
+
 ## Deploy
 
 O projeto está preparado para deploy na [Vercel](https://vercel.com). Configure a variável de ambiente `RESEND_API_KEY` (e as demais do formulário) no painel do projeto, caso pretenda usar o envio de mensagens em produção.
