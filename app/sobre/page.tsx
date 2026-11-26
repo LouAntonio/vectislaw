@@ -12,7 +12,7 @@ import { Reveal } from "@/app/components/Reveal";
 import { SectionHeading } from "@/app/components/SectionHeading";
 import { ValueList } from "@/app/components/ValueList";
 import { MissionVision } from "@/app/components/MissionVision";
-import { ArrowIcon, PhoneIcon } from "@/app/components/icons";
+import { ArrowIcon, HeadphonesIcon } from "@/app/components/icons";
 
 export const metadata: Metadata = {
 	title: "Sobre",
@@ -133,7 +133,7 @@ export default function SobrePage() {
 							href="/contacto"
 							className="inline-flex shrink-0 items-center gap-2 rounded-full bg-ink px-7 py-3.5 text-sm font-semibold text-paper transition-colors hover:bg-teal"
 						>
-							<PhoneIcon className="h-4 w-4" />
+							<HeadphonesIcon className="h-4 w-4" />
 							Ir para contactos
 							<ArrowIcon className="h-4 w-4" />
 						</a>

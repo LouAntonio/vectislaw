@@ -7,6 +7,7 @@ import {
 	SERVICE_AREAS,
 } from "@/lib/data";
 import { PageHero } from "@/app/components/PageHero";
+import { BreakdownList } from "@/app/components/BreakdownList";
 import { Reveal } from "@/app/components/Reveal";
 import { SectionHeading } from "@/app/components/SectionHeading";
 import { ServiceCard } from "@/app/components/ServiceCard";
@@ -39,20 +40,10 @@ export default function ServicosPage() {
 						/>
 					</Reveal>
 					<Reveal delay={120}>
-						<ul className="mt-10 grid gap-3 sm:grid-cols-2">
-							{EXTERNAL_DEPARTMENT_AREAS.map((item) => (
-								<li
-									key={item}
-									className="flex items-start gap-3 rounded-xl border border-ink/10 bg-paper p-4 text-sm leading-relaxed text-ink/80"
-								>
-									<span
-										aria-hidden
-										className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-brass"
-									/>
-									{item}
-								</li>
-							))}
-						</ul>
+						<BreakdownList
+							items={EXTERNAL_DEPARTMENT_AREAS}
+							tone="paper"
+						/>
 					</Reveal>
 				</div>
 			</section>
@@ -66,20 +57,7 @@ export default function ServicosPage() {
 					/>
 				</Reveal>
 				<Reveal delay={120}>
-					<ul className="mt-10 space-y-4">
-						{FOREIGN_INVESTMENT_ITEMS.map((item) => (
-							<li
-								key={item}
-								className="flex items-start gap-3 text-base leading-relaxed text-ink/80"
-							>
-								<span
-									aria-hidden
-									className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brass"
-								/>
-								{item}
-							</li>
-						))}
-					</ul>
+					<BreakdownList items={FOREIGN_INVESTMENT_ITEMS} />
 				</Reveal>
 			</section>
 

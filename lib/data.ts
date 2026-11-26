@@ -190,26 +190,70 @@ export const OFFICE =
 export const EXTERNAL_DEPARTMENT_INTRO =
 	"Para além das operações de maior complexidade, a Vectis Law presta apoio e acompanhamento jurídico contínuo às áreas operacionais das empresas em Angola, funcionando como o seu departamento jurídico em regime de outsourcing. Integramo-nos na rotina da empresa, respondemos às necessidades do dia-a-dia de cada área e antecipamos os riscos antes de se tornarem litígios, com um interlocutor único e custos previsíveis através de avenças mensais.";
 
-export const EXTERNAL_DEPARTMENT_AREAS = [
-	"Administrativo: licenciamento, autorizações e relação com as entidades públicas e reguladoras.",
-	"Civil e comercial: contratos, cobranças, relações com clientes e fornecedores e resolução de litígios.",
-	"Laboral: contratos de trabalho, regulamentos internos, procedimentos disciplinares e contencioso laboral.",
-	"Fiscal: enquadramento e consultoria fiscal, relação com a administração tributária e contencioso tributário.",
-	"Societário: actas, deliberações, registos e secretariado societário.",
-	"Imobiliário: arrendamentos, aquisição, regularização e registo de imóveis.",
-	"Compliance e protecção de dados: políticas internas, prevenção de riscos e conformidade regulatória.",
+export type BreakdownItem = {
+	label: string;
+	text: string;
+};
+
+export const EXTERNAL_DEPARTMENT_AREAS: BreakdownItem[] = [
+	{
+		label: "Administrativo",
+		text: "licenciamento, autorizações e relação com as entidades públicas e reguladoras.",
+	},
+	{
+		label: "Civil e comercial",
+		text: "contratos, cobranças, relações com clientes e fornecedores e resolução de litígios.",
+	},
+	{
+		label: "Laboral",
+		text: "contratos de trabalho, regulamentos internos, procedimentos disciplinares e contencioso laboral.",
+	},
+	{
+		label: "Fiscal",
+		text: "enquadramento e consultoria fiscal, relação com a administração tributária e contencioso tributário.",
+	},
+	{
+		label: "Societário",
+		text: "actas, deliberações, registos e secretariado societário.",
+	},
+	{
+		label: "Imobiliário",
+		text: "arrendamentos, aquisição, regularização e registo de imóveis.",
+	},
+	{
+		label: "Compliance e protecção de dados",
+		text: "políticas internas, prevenção de riscos e conformidade regulatória.",
+	},
 ];
 
 export const FOREIGN_INVESTMENT_INTRO =
 	"Acompanhamos investidores estrangeiros e grupos internacionais que pretendem entrar, operar ou reestruturar a sua presença em Angola, desde a primeira análise de viabilidade jurídica até à operação corrente da empresa.";
 
-export const FOREIGN_INVESTMENT_ITEMS = [
-	"Entrada no mercado: escolha da estrutura jurídica (sociedade, sucursal ou parceria), constituição da entidade e licenciamento.",
-	"Investimento privado: enquadramento, registo e acompanhamento do projecto junto das entidades competentes, incluindo incentivos e benefícios aplicáveis.",
-	"Parcerias e joint ventures: negociação e documentação com parceiros locais e acordos parassociais.",
-	"Operação e repatriamento: enquadramento cambial e fiscal dos fluxos de capitais, dividendos e prestações de serviços entre Angola e o exterior.",
-	"Pessoas e instalação: contratação de trabalhadores, vistos e autorizações de trabalho para expatriados.",
-	"Coordenação internacional: articulação com os advogados e consultores das casas-mãe, incluindo, quando necessário, nos Emirados Árabes Unidos.",
+export const FOREIGN_INVESTMENT_ITEMS: BreakdownItem[] = [
+	{
+		label: "Entrada no mercado",
+		text: "escolha da estrutura jurídica (sociedade, sucursal ou parceria), constituição da entidade e licenciamento.",
+	},
+	{
+		label: "Investimento privado",
+		text: "enquadramento, registo e acompanhamento do projecto junto das entidades competentes, incluindo incentivos e benefícios aplicáveis.",
+	},
+	{
+		label: "Parcerias e joint ventures",
+		text: "negociação e documentação com parceiros locais e acordos parassociais.",
+	},
+	{
+		label: "Operação e repatriamento",
+		text: "enquadramento cambial e fiscal dos fluxos de capitais, dividendos e prestações de serviços entre Angola e o exterior.",
+	},
+	{
+		label: "Pessoas e instalação",
+		text: "contratação de trabalhadores, vistos e autorizações de trabalho para expatriados.",
+	},
+	{
+		label: "Coordenação internacional",
+		text: "articulação com os advogados e consultores das casas-mãe, incluindo, quando necessário, nos Emirados Árabes Unidos.",
+	},
 ];
 
 export const SONIA_PARAGRAPHS = [
