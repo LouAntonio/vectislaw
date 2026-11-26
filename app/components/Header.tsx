@@ -8,7 +8,13 @@ import { CONTACT, NAV } from "@/lib/data";
 import { cn } from "@/lib/cn";
 import { DownloadIcon } from "./icons";
 
-function Logo({ onClick }: { onClick?: () => void }) {
+function Logo({
+	onClick,
+	overHero,
+}: {
+	onClick?: () => void;
+	overHero?: boolean;
+}) {
 	return (
 		<Link
 			href="/"
@@ -21,8 +27,8 @@ function Logo({ onClick }: { onClick?: () => void }) {
 				alt="Vectis Law"
 				width={2480}
 				height={2480}
-				className="h-9 w-auto sm:h-10"
-				priority
+				className={cn("h-9 w-auto sm:h-10", overHero && "invert")}
+				preload
 			/>
 		</Link>
 	);
@@ -31,6 +37,14 @@ function Logo({ onClick }: { onClick?: () => void }) {
 export function Header() {
 	const pathname = usePathname();
 	const [open, setOpen] = useState(false);
+	const [scrolled, setScrolled] = useState(false);
+
+	useEffect(() => {
+		const onScroll = () => setScrolled(window.scrollY > 0);
+		onScroll();
+		window.addEventListener("scroll", onScroll, { passive: true });
+		return () => window.removeEventListener("scroll", onScroll);
+	}, []);
 
 	useEffect(() => {
 		if (!open) return;
@@ -45,11 +59,20 @@ export function Header() {
 		};
 	}, [open]);
 
+	const overHero = pathname === "/" && !scrolled;
+
 	return (
 		<>
-			<header className="sticky top-0 z-50 h-16 border-b border-ink/10 bg-paper/90 backdrop-blur">
+			<header
+				className={cn(
+					"sticky top-0 z-50 h-16 transition-colors duration-300",
+					overHero
+						? "bg-transparent mix-blend-screen"
+						: "border-b border-ink/10 bg-paper/90 backdrop-blur",
+				)}
+			>
 				<div className="mx-auto flex h-full w-full max-w-6xl items-center justify-between px-5 sm:px-8">
-					<Logo onClick={() => setOpen(false)} />
+					<Logo onClick={() => setOpen(false)} overHero={overHero} />
 
 					<nav
 						className="hidden items-center gap-8 md:flex"
@@ -65,8 +88,12 @@ export function Header() {
 									className={cn(
 										"text-sm font-medium transition-colors",
 										active
-											? "text-teal"
-											: "text-ink/70 hover:text-ink",
+											? overHero
+												? "text-paper"
+												: "text-teal"
+											: overHero
+												? "text-paper/75 hover:text-paper"
+												: "text-ink/70 hover:text-ink",
 									)}
 								>
 									{item.label}
@@ -89,7 +116,12 @@ export function Header() {
 
 					<button
 						type="button"
-						className="flex h-11 w-11 items-center justify-center rounded-full border border-ink/15 text-ink transition-colors md:hidden"
+						className={cn(
+							"flex h-11 w-11 items-center justify-center rounded-full border transition-colors md:hidden",
+							overHero
+								? "border-paper/40 text-paper"
+								: "border-ink/15 text-ink",
+						)}
 						aria-expanded={open}
 						aria-controls="mobile-drawer"
 						aria-label={open ? "Fechar menu" : "Abrir menu"}

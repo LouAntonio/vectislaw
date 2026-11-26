@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import {
 	CONTACT,
+	HERO_IMAGE,
 	HOME_INTRO,
 	INTRO,
 	MISSION,
@@ -23,7 +25,7 @@ import {
 } from "@/app/components/icons";
 
 export const metadata: Metadata = {
-	title: "Assessoria Jurídica Estratégica",
+	title: { absolute: "Vectis Law Firm" },
 	description:
 		"Vectis Law presta assessoria jurídica estratégica para investimentos e operações complexas em Angola, e apoio contínuo às áreas operacionais das empresas.",
 	alternates: {
@@ -65,10 +67,18 @@ export default function Home() {
 				type="application/ld+json"
 				dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
 			/>
-			<section className="relative flex min-h-[100vh] items-center overflow-hidden bg-ink">
+			<section className="relative -mt-16 flex min-h-[100vh] items-center overflow-hidden bg-ink">
+				<Image
+					src={HERO_IMAGE}
+					alt=""
+					fill
+					preload
+					sizes="100vw"
+					className="object-cover"
+				/>
 				<div
 					aria-hidden
-					className="absolute inset-0 bg-gradient-to-r from-ink via-ink/95 to-ink/80"
+					className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/70 to-ink/50"
 				/>
 				<div className="relative z-10 mx-auto w-full max-w-6xl px-5 pt-16 sm:px-8">
 					<div className="max-w-3xl">
