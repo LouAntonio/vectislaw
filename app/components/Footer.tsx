@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { COMPANY, CONTACT, DEVELOPER, NAV } from "@/lib/data";
-import { MailIcon, PhoneIcon, WhatsAppIcon } from "./icons";
+import { MailIcon, MapPinIcon, PhoneIcon, WhatsAppIcon } from "./icons";
 
 export function Footer() {
 	return (
@@ -58,19 +58,6 @@ export function Footer() {
 							</li>
 							<li>
 								<a
-									href={CONTACT.emailHref}
-									className="inline-flex items-center gap-3 text-paper/70 transition-colors hover:text-white"
-								>
-									<MailIcon className="h-4 w-4 text-teal" />
-									{CONTACT.email}
-								</a>
-							</li>
-							<li className="flex items-start gap-3 text-paper/70">
-								<span className="mt-0.5 text-teal">•</span>
-								<span>{CONTACT.address}</span>
-							</li>
-							<li>
-								<a
 									href={CONTACT.whatsapp}
 									target="_blank"
 									rel="noopener noreferrer"
@@ -79,6 +66,19 @@ export function Footer() {
 									<WhatsAppIcon className="h-4 w-4 text-teal" />
 									{CONTACT.phone}
 								</a>
+							</li>
+							<li>
+								<a
+									href={CONTACT.emailHref}
+									className="inline-flex items-center gap-3 text-paper/70 transition-colors hover:text-white"
+								>
+									<MailIcon className="h-4 w-4 text-teal" />
+									{CONTACT.email}
+								</a>
+							</li>
+							<li className="flex items-start gap-3 text-paper/70">
+								<MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-teal" />
+								<span>{CONTACT.address}</span>
 							</li>
 						</ul>
 					</div>
