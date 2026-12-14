@@ -23,12 +23,13 @@ function Logo({
 			aria-label="Vectis Law - Início"
 		>
 			<Image
-				src="/images/logo.png"
+				src="/images/logoHR.png"
 				alt="Vectis Law"
-				width={2480}
-				height={2480}
+				width={1069}
+				height={223}
 				className={cn("h-9 w-auto sm:h-10", overHero && "invert")}
 				preload
+				unoptimized
 			/>
 		</Link>
 	);
