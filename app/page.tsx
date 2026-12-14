@@ -25,7 +25,7 @@ import {
 } from "@/app/components/icons";
 
 export const metadata: Metadata = {
-	title: { absolute: "Vectis Law Firm" },
+	title: { absolute: "Vectis Law" },
 	description:
 		"Vectis Law presta assessoria jurídica estratégica para investimentos e operações complexas em Angola, e apoio contínuo às áreas operacionais das empresas.",
 	alternates: {
@@ -78,13 +78,13 @@ export default function Home() {
 				/>
 				<div
 					aria-hidden
-					className="absolute inset-0 bg-gradient-to-r from-ink/90 via-ink/70 to-ink/50"
+					className="absolute inset-0 bg-gradient-to-r from-ink/95 via-ink/70 to-ink/30"
 				/>
 				<div className="relative z-10 mx-auto w-full max-w-6xl px-5 pt-16 sm:px-8">
 					<div className="max-w-3xl">
 						<Reveal>
 							<h1 className="font-display text-5xl leading-[1.02] tracking-tight text-paper sm:text-6xl lg:text-7xl">
-								Vectis Law Firm
+								Vectis Law
 							</h1>
 						</Reveal>
 						<Reveal delay={90}>
